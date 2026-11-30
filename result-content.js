@@ -11,8 +11,8 @@ window.WYP_RESULTS = {
     "theme": {
       "accent": "#486581"
     },
-    "character": "images/results/A/character.png",
-    "collectionCard": null,
+    "character": "images/results/A/character.webp",
+    "collectionCard": "images/collection-cards/a-cool-minimalist.webp",
     "description": [
       "你不需要透過繁複的裝飾證明自己的存在，反而更懂得在取捨之間建立風格。比起追逐瞬息萬變的流行，你更傾向選擇經得起時間考驗的色彩、材質與剪裁。",
       "你欣賞乾淨的線條、恰到好處的比例，以及不經意流露的精緻感。簡約並不代表單調，而是一種有意識的選擇。",
@@ -40,27 +40,27 @@ window.WYP_RESULTS = {
     "materials": "挺版棉料、精紡羊毛、西裝布、霧面皮革。",
     "items": [
       {
-        "image": "images/results/A/shirt.png",
+        "image": "images/results/A/shirt.webp",
         "name": "白襯衫",
         "description": "乾淨領型，建立極簡基礎。"
       },
       {
-        "image": "images/results/A/coat.png",
+        "image": "images/results/A/coat.webp",
         "name": "霧藍長版外套",
         "description": "延伸縱向線條，營造沉穩氣場。"
       },
       {
-        "image": "images/results/A/trousers.png",
+        "image": "images/results/A/trousers.webp",
         "name": "灰色高腰寬褲",
         "description": "自然垂墜，建立修長比例。"
       },
       {
-        "image": "images/results/A/handbag.png",
+        "image": "images/results/A/handbag.webp",
         "name": "極簡腋下包",
         "description": "簡潔輪廓與皮革質感。"
       },
       {
-        "image": "images/results/A/shoes.png",
+        "image": "images/results/A/shoes.webp",
         "name": "黑色尖頭鞋",
         "description": "以尖頭線條增加精緻度。"
       }
@@ -111,8 +111,8 @@ window.WYP_RESULTS = {
     "theme": {
       "accent": "#803c49"
     },
-    "character": "images/results/B/character.png",
-    "collectionCard": null,
+    "character": "images/results/B/character.webp",
+    "collectionCard": "images/collection-cards/b-romantic-vintage.webp",
     "description": [
       "你容易被帶有年代感與故事性的事物吸引，對於服裝的細節、色彩及材質有著細膩的感受力。比起一味追求流行，你更欣賞經過時間沉澱的美感。",
       "蕾絲、珍珠、碎花與柔和的服裝輪廓，都是你表達個人風格的方式。你喜歡穿搭中帶有一點想像與情感，讓日常生活也能保有值得珍藏的片刻。",
@@ -140,27 +140,27 @@ window.WYP_RESULTS = {
     "materials": "蕾絲、雪紡、緞面、絲絨、珍珠元素。",
     "items": [
       {
-        "image": "images/results/B/dress.png",
+        "image": "images/results/B/dress.webp",
         "name": "碎花蕾絲洋裝",
         "description": "呈現柔美輪廓與復古年代感。"
       },
       {
-        "image": "images/results/B/earrings.png",
+        "image": "images/results/B/earrings.webp",
         "name": "復古珍珠耳環",
         "description": "增加古典氣質與細緻感。"
       },
       {
-        "image": "images/results/B/sash.png",
+        "image": "images/results/B/sash.webp",
         "name": "酒紅緞面腰帶",
         "description": "強調腰線與色彩層次。"
       },
       {
-        "image": "images/results/B/handbag.png",
+        "image": "images/results/B/handbag.webp",
         "name": "復古皮革手提包",
         "description": "透過皮革與古銅配件呈現懷舊感。"
       },
       {
-        "image": "images/results/B/boots.png",
+        "image": "images/results/B/boots.webp",
         "name": "酒紅綁帶短靴",
         "description": "平衡洋裝的柔美，增添復古特色。"
       }
@@ -211,8 +211,8 @@ window.WYP_RESULTS = {
     "theme": {
       "accent": "#934755"
     },
-    "character": "images/results/C/character.png",
-    "collectionCard": null,
+    "character": "images/results/C/character.webp",
+    "collectionCard": "images/collection-cards/c-sweet-chic-heiress.webp",
     "description": [
       "你喜歡漂亮的事物，也懂得如何讓自己成為視覺焦點。對你而言，甜美並不意味著柔弱，而是一種可以自由掌握的風格語言。",
       "你重視服裝與配件之間的完整性，從外套的剪裁、包款的選擇到細微的金屬裝飾，每一處都能展現你的審美態度。",
@@ -240,27 +240,27 @@ window.WYP_RESULTS = {
     "materials": "粗花呢、緞面、菱格皮革、珍珠與金屬元素。",
     "items": [
       {
-        "image": "images/results/C/jacket.png",
+        "image": "images/results/C/jacket.webp",
         "name": "粉色粗花呢外套",
         "description": "透過織紋與短版剪裁建立精緻感。"
       },
       {
-        "image": "images/results/C/skirt.png",
+        "image": "images/results/C/skirt.webp",
         "name": "象牙白百褶裙",
         "description": "呈現俏麗輪廓與青春氣息。"
       },
       {
-        "image": "images/results/C/handbag.png",
+        "image": "images/results/C/handbag.webp",
         "name": "菱格鏈條包",
         "description": "增加精品感與金屬細節。"
       },
       {
-        "image": "images/results/C/sunglasses.png",
+        "image": "images/results/C/sunglasses.webp",
         "name": "黑色墨鏡",
         "description": "平衡甜美感，強化個人氣場。"
       },
       {
-        "image": "images/results/C/shoes.png",
+        "image": "images/results/C/shoes.webp",
         "name": "黑白雙色高跟鞋",
         "description": "以色彩對比呈現優雅與俐落。"
       }
@@ -311,8 +311,8 @@ window.WYP_RESULTS = {
     "theme": {
       "accent": "#652C36"
     },
-    "character": "images/results/D/character.png",
-    "collectionCard": null,
+    "character": "images/results/D/character.webp",
+    "collectionCard": "images/collection-cards/d-dark-literary.webp",
     "description": [
       "你容易被具有深度、故事性與獨特氛圍的穿搭吸引。比起明亮而直接的視覺表現，你更欣賞深色服裝中隱藏的細節，以及不需要過多言語便能成立的風格。",
       "你喜歡帶有重量感的布料、不對稱的剪裁與層次分明的輪廓，讓服裝呈現安靜卻鮮明的存在感。",
@@ -340,27 +340,27 @@ window.WYP_RESULTS = {
     "materials": "羊毛、天鵝絨、霧面皮革、深色緞面與金屬元素。",
     "items": [
       {
-        "image": "images/results/D/coat.png",
+        "image": "images/results/D/coat.webp",
         "name": "黑色長版外套",
         "description": "建立銳利而具有重量感的輪廓。"
       },
       {
-        "image": "images/results/D/blouse.png",
+        "image": "images/results/D/blouse.webp",
         "name": "酒紅荷葉高領襯衫",
         "description": "加入古典文學氣息及深色層次。"
       },
       {
-        "image": "images/results/D/skirt.png",
+        "image": "images/results/D/skirt.webp",
         "name": "黑紅不對稱長裙",
         "description": "透過雙層裙襬營造動態張力。"
       },
       {
-        "image": "images/results/D/book.png",
+        "image": "images/results/D/book.webp",
         "name": "復古精裝書",
         "description": "風格道具，強化文學氛圍。"
       },
       {
-        "image": "images/results/D/boots.png",
+        "image": "images/results/D/boots.webp",
         "name": "黑色綁帶皮靴",
         "description": "增加沉穩、俐落的造型力量。"
       }
@@ -411,8 +411,8 @@ window.WYP_RESULTS = {
     "theme": {
       "accent": "#51583c"
     },
-    "character": "images/results/E/character.png",
-    "collectionCard": null,
+    "character": "images/results/E/character.webp",
+    "collectionCard": "images/collection-cards/e-urban-utility.webp",
     "description": [
       "你不希望服裝成為行動的限制，而是期待它能陪伴你探索生活中的各種可能。比起過度講究形式，你更重視穿著的舒適度、實用性與個人特色。",
       "你欣賞寬鬆的服裝比例、多口袋設計、拉鍊與機能配件，喜歡在不同單品之間建立豐富而有秩序的層次。",
@@ -440,27 +440,27 @@ window.WYP_RESULTS = {
     "materials": "尼龍、丹寧、厚磅棉布、帆布、防潑水布料與網布。",
     "items": [
       {
-        "image": "images/results/E/jacket.png",
+        "image": "images/results/E/jacket.webp",
         "name": "黑色連帽機能外套",
         "description": "提供豐富層次與機能細節。"
       },
       {
-        "image": "images/results/E/vest.png",
+        "image": "images/results/E/vest.webp",
         "name": "軍綠多口袋背心",
         "description": "結合收納功能與街頭造型。"
       },
       {
-        "image": "images/results/E/trousers.png",
+        "image": "images/results/E/trousers.webp",
         "name": "軍綠工裝寬褲",
         "description": "提供活動空間及鮮明輪廓。"
       },
       {
-        "image": "images/results/E/handbag.png",
+        "image": "images/results/E/handbag.webp",
         "name": "黑色機能斜背包",
         "description": "強化實用性與都市行動感。"
       },
       {
-        "image": "images/results/E/shoes.png",
+        "image": "images/results/E/shoes.webp",
         "name": "街頭厚底球鞋",
         "description": "平衡寬鬆服裝比例，增加運動氣息。"
       }
@@ -511,8 +511,8 @@ window.WYP_RESULTS = {
     "theme": {
       "accent": "#725d45"
     },
-    "character": "images/results/F/character.png",
-    "collectionCard": null,
+    "character": "images/results/F/character.webp",
+    "collectionCard": "images/collection-cards/f-natural-relaxed.webp",
     "description": [
       "你欣賞不需要過度修飾的美感，也重視服裝與身體之間的舒適關係。比起刻意營造完美的外在形象，你更希望穿搭能夠自然融入生活。",
       "柔和的色彩、親膚的材質與具有呼吸感的寬鬆輪廓，能讓你在自在之中保有自己的風格。",
@@ -540,27 +540,27 @@ window.WYP_RESULTS = {
     "materials": "棉麻、亞麻、柔軟針織、天然纖維與編織材質。",
     "items": [
       {
-        "image": "images/results/F/cardigan.png",
+        "image": "images/results/F/cardigan.webp",
         "name": "橄欖灰針織外搭",
         "description": "柔軟織紋呈現溫暖與鬆弛感。"
       },
       {
-        "image": "images/results/F/shirt.png",
+        "image": "images/results/F/shirt.webp",
         "name": "奶油白寬鬆襯衫",
         "description": "自然垂墜，兼具舒適與日常質感。"
       },
       {
-        "image": "images/results/F/trousers.png",
+        "image": "images/results/F/trousers.webp",
         "name": "燕麥色亞麻寬褲",
         "description": "提供活動空間與輕盈輪廓。"
       },
       {
-        "image": "images/results/F/handbag.png",
+        "image": "images/results/F/handbag.webp",
         "name": "編織托特包",
         "description": "以天然編織紋理增加生活氣息。"
       },
       {
-        "image": "images/results/F/sandals.png",
+        "image": "images/results/F/sandals.webp",
         "name": "棕色平底涼鞋",
         "description": "維持輕鬆舒適的整體造型。"
       }

@@ -10,6 +10,7 @@
   <link rel="icon" type="image/png" href="images/brand/wyp-logo-cis.png">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="result-page.css">
+  <link rel="stylesheet" href="ui-controls.css">
 </head>
 <body>
   <main class="app">
@@ -28,20 +29,24 @@
           <div id="progress-bar" class="progress-bar"></div>
         </div>
       </div>
-      <h2 id="question-title"></h2>
+      <img id="question-atmosphere" class="question-atmosphere" width="1260" height="540" alt="" decoding="async" hidden>
+      <h2 id="question-title" tabindex="0" aria-describedby="question-reveal-hint"></h2>
+      <span id="question-reveal-hint" class="sr-only">點選題目或按 Enter 可立即顯示全文。</span>
       <div id="options" class="options"></div>
+      <button id="previous-question" class="quiz-back" type="button" hidden disabled>← 上一題</button>
     </section>
 
     <section id="loading-page" class="page">
       <div class="loader"></div>
       <h2>分析你的衣格人格中...</h2>
-      <p class="intro">正在整理你的風格偏好。</p>
+      <p class="intro" id="loading-status" role="status">正在整理你的風格偏好。</p>
     </section>
 
     <section id="result-page" class="page" aria-label="你的衣格人格結果"></section>
   </main>
 
   <script src="result-content.js"></script>
+  <script src="result-assets.js"></script>
   <script src="result-page.js"></script>
   <script src="script.js"></script>
 </body>

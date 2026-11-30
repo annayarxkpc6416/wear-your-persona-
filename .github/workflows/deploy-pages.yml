@@ -1,24 +1,27 @@
-name: Deploy Pages
+﻿name: Validate Pages source
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
-  deploy:
+  validate:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
     steps:
-      - uses: actions/checkout@v3
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v1
+      - uses: actions/checkout@v7
         with:
-          path: ./
-
-      - name: Deploy to GitHub Pages
-        uses: actions/deploy-pages@v1
+          fetch-depth: 0
+      - name: Verify JavaScript and scoring regressions
+        run: |
+          node --check script.js
+          node --check result-page.js
+          node --check result-assets.js
+          node --check result-content.js
+          node test-results.js
+          node test-scoring-v2.js
+# GitHub Pages remains configured to publish main / (root).
+# The existing branch-based Pages build performs the sole deployment.

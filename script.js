@@ -14,12 +14,26 @@ const homeIntro = document.querySelector("#home-page .intro");
 const homeIntroText = homeIntro.textContent;
 
 const typingTimeouts = new WeakMap();
+const typingFullTexts = new WeakMap();
+
+function finishTyping(element) {
+  const animation = typingTimeouts.get(element);
+  if (animation) {
+    clearTimeout(animation.timeoutId);
+    typingTimeouts.delete(element);
+    animation.resolve();
+  }
+  if (typingFullTexts.has(element)) element.textContent = typingFullTexts.get(element);
+  element.classList.remove('is-typing');
+}
 
 function typeText(element, text, speed = 30) {
+  typingFullTexts.set(element, text);
   const previousAnimation = typingTimeouts.get(element);
   if (previousAnimation) {
     clearTimeout(previousAnimation.timeoutId);
     previousAnimation.resolve();
+    typingTimeouts.delete(element);
   }
 
   element.classList.remove("is-typing");
@@ -95,7 +109,7 @@ const questions = [
       },
       {
         text: "短版外套、珍珠釦肩背小包與裸色系妝感，讓你看起來自信又張揚，精緻、漂亮，還帶一點小傲氣。",
-        scores: { C: 2, A: 1 }
+        scores: { C: 2, B: 1 }
       },
       {
         text: "一件寬鬆針織衫配舒適的牛仔褲，自在、舒服，像沒有刻意準備，卻不失氣質與風格。",
@@ -146,7 +160,7 @@ const questions = [
       {
         text: "一件柔軟針織衫配寬鬆長褲，自在，不特別講究造型，但站在人群裡很舒服。",
         image: "images/webp/q04-3.webp",
-        scores: { F: 2, B: 1 }
+        scores: { F: 2, E: 1 }
       },
       {
         text: "寬版外套、斜背包與球鞋讓你能自由穿過人群，不被場地綁住。",
@@ -160,9 +174,9 @@ const questions = [
     text: "展覽中途，你發現自己最在意的不是別人的眼光，而是衣服貼近身體時的感覺。你最容易被哪一種材質吸引？",
     options: [
       {
-        text: "棉麻或法蘭絨（帶毛絨感、柔軟保暖的厚織布），舒服，讓身體可以放鬆呼吸。",
+        text: "棉麻或法蘭絨（帶毛絨感、柔軟保暖的厚織布），舒服又實穿，讓身體可以自在活動、放鬆呼吸。",
         image: "images/webp/q05-1.webp",
-        scores: { F: 2, A: 1 }
+        scores: { F: 2, E: 1 }
       },
       {
         text: "緞面（帶柔亮光澤的布料）、蕾絲與珍珠細節，觸感柔和，像把浪漫藏在細節裡。",
@@ -260,8 +274,8 @@ const questions = [
         scores: { A: 2, F: 1 }
       },
       {
-        text: "深色長外套與皮靴，像把情緒收進衣料深處，暫時不讓任何人碰到。",
-        scores: { D: 2, A: 1 }
+        text: "一件深色長外套與耐走的厚底皮靴，像把情緒收進衣料深處，暫時不讓任何人碰到。",
+        scores: { D: 2, E: 1 }
       },
       {
         text: "寬鬆外套、深色球鞋與斜背包，出門走一走，讓身體先離開壞情緒。",
@@ -301,6 +315,24 @@ let currentQuestionIndex = 0;
 let scores = createEmptyScores();
 let primaryCounts = createEmptyScores();
 let isAnswerLocked = false;
+let answers = Array(questions.length).fill(null);
+let quizRun = 0;
+let preloadVersion = 0;
+let answerTransition = null;
+let questionGeneration = 0;
+let questionReadyAt = 0;
+const previousQuestionBtn = document.querySelector('#previous-question');
+const questionAtmosphere = document.querySelector('#question-atmosphere');
+const atmosphereSources = {
+  5: 'images/atmosphere/q6-cafe-atmosphere.webp',
+  8: 'images/atmosphere/q9-night-street-atmosphere.webp'
+};
+const atmospherePreloads = new Map();
+let atmosphereVersion = 0;
+questionAtmosphere.addEventListener('error', () => {
+  questionAtmosphere.hidden = true;
+  questionAtmosphere.removeAttribute('src');
+});
 
 function createEmptyScores() {
   return { A: 0, B: 0, C: 0, D: 0, E: 0, F: 0 };
@@ -312,10 +344,15 @@ function showPage(pageName) {
 }
 
 function startQuiz() {
+  clearTimeout(answerTransition); answerTransition = null;
+  quizRun++;
+  answers = Array(questions.length).fill(null);
   currentQuestionIndex = 0;
   scores = createEmptyScores();
   primaryCounts = createEmptyScores();
   isAnswerLocked = false;
+  questionReadyAt = 0;
+  document.querySelector('.app').classList.remove('showing-results');
   showPage("quiz");
   renderQuestion();
 }
@@ -325,23 +362,38 @@ function renderQuestion() {
   const questionNumber = currentQuestionIndex + 1;
 
   isAnswerLocked = false;
+  const generation = ++questionGeneration;
+  previousQuestionBtn.disabled = currentQuestionIndex === 0;
+  previousQuestionBtn.hidden = currentQuestionIndex === 0;
+  const atmosphere = atmosphereSources[currentQuestionIndex];
+  if (atmosphere) {
+    if (questionAtmosphere.getAttribute('src') !== atmosphere) questionAtmosphere.src = atmosphere;
+    questionAtmosphere.hidden = false;
+  } else {
+    questionAtmosphere.hidden = true;
+    questionAtmosphere.removeAttribute('src');
+  }
   questionCount.textContent = `Question ${questionNumber} / ${questions.length}`;
   typeText(questionTitle, question.text, 45);
+  questionTitle.setAttribute('aria-label', question.text);
   progressBar.style.width = `${(currentQuestionIndex / questions.length) * 100}%`;
   optionsContainer.innerHTML = "";
   optionsContainer.classList.toggle("has-images", question.options.some((option) => option.image));
 
-  question.options.forEach((option) => {
+  question.options.forEach((option, optionIndex) => {
     const questionIndex = currentQuestionIndex;
     const button = document.createElement("button");
     button.className = "option-btn";
     button.type = "button";
+    const selected = answers[questionIndex] === optionIndex;
+    button.classList.toggle('is-selected', selected);
+    button.setAttribute('aria-pressed', String(selected));
 
     if (option.image) {
       const image = document.createElement("img");
       image.className = "option-image";
       image.src = option.image;
-      image.alt = option.text.slice(0, 20);
+      image.alt = '';
       image.loading = "lazy";
       button.appendChild(image);
     }
@@ -351,47 +403,106 @@ function renderQuestion() {
     text.textContent = option.text;
     button.appendChild(text);
 
-    button.addEventListener("click", () => chooseOption(option.scores, questionIndex));
+    button.addEventListener("click", () => chooseOption(option.scores, questionIndex, generation));
     optionsContainer.appendChild(button);
   });
+  schedulePersonaPreload();
+  scheduleAtmospherePreload();
 }
 
-function chooseOption(optionScores, questionIndex) {
-  if (isAnswerLocked || questionIndex !== currentQuestionIndex) {
+async function scheduleAtmospherePreload() {
+  const version = ++atmosphereVersion;
+  const upcoming = atmosphereSources[currentQuestionIndex + 1];
+  if (!upcoming || atmospherePreloads.has(upcoming) || navigator.connection?.saveData) return;
+  // Give current question images priority before speculatively fetching the next banner.
+  const images = [...optionsContainer.querySelectorAll('img')].slice(0, 2);
+  await Promise.all(images.map(img => img.decode ? img.decode().catch(() => {}) : Promise.resolve()));
+  if (version !== atmosphereVersion) return;
+  const image = new Image();
+  image.fetchPriority = 'low'; image.decoding = 'async';
+  atmospherePreloads.set(upcoming, image);
+  image.src = upcoming;
+}
+
+function recalculateQuizScores() {
+  scores = createEmptyScores(); primaryCounts = createEmptyScores();
+  answers.forEach((answer, index) => {
+    if (answer === null) return;
+    Object.entries(questions[index].options[answer].scores).forEach(([key, value]) => {
+      scores[key] += value;
+      if (value === 2) primaryCounts[key]++;
+    });
+  });
+}
+
+function previousQuestion() {
+  if (isAnswerLocked || Date.now() < questionReadyAt || currentQuestionIndex <= 0 || currentQuestionIndex >= questions.length) return;
+  currentQuestionIndex--; preloadVersion++;
+  questionReadyAt = Date.now() + 120;
+  renderQuestion(); questionTitle.focus({ preventScroll: true }); window.scrollTo(0, 0);
+}
+
+async function schedulePersonaPreload() {
+  const version = ++preloadVersion;
+  if (currentQuestionIndex < 6 || navigator.connection?.saveData) return;
+  // Current question images take priority. Do not compete with them.
+  const images = [...optionsContainer.querySelectorAll('img')].slice(0, 2);
+  await Promise.all(images.map(img => img.decode ? img.decode().catch(() => {}) : Promise.resolve()));
+  const preload = () => {
+    if (version !== preloadVersion || !pages.quiz.classList.contains('active')) return;
+    const rank = rankPersonaScores(scores, primaryCounts);
+    // Speculate on at most two portraits; remaining items wait for the final answer.
+    rank.ranked.slice(0, 2).forEach(key => loadPersonaAsset(window.WYP_RESULTS[key].character));
+  };
+  if (window.requestIdleCallback) window.requestIdleCallback(preload, { timeout: 1200 });
+  else setTimeout(preload, 100);
+}
+
+function chooseOption(optionScores, questionIndex, generation = questionGeneration) {
+  if (isAnswerLocked || questionIndex !== currentQuestionIndex || generation !== questionGeneration || Date.now() < questionReadyAt) {
     return;
   }
 
+  const optionIndex = questions[questionIndex].options.findIndex(option => option.scores === optionScores);
+  if (optionIndex < 0) return;
   isAnswerLocked = true;
-  optionsContainer.querySelectorAll("button").forEach((button) => {
+  previousQuestionBtn.disabled = true;
+  optionsContainer.querySelectorAll("button").forEach((button, index) => {
     button.disabled = true;
+    button.classList.toggle('is-selected', index === optionIndex);
+    button.setAttribute('aria-pressed', String(index === optionIndex));
   });
 
-  Object.entries(optionScores).forEach(([type, value]) => {
-    scores[type] += value;
-    if (value === 2) primaryCounts[type] += 1;
-  });
+  answers[questionIndex] = optionIndex;
+  recalculateQuizScores();
 
-  currentQuestionIndex += 1;
-
-  if (currentQuestionIndex >= questions.length) {
-    showLoadingThenResult();
-    return;
-  }
-
-  renderQuestion();
+  const run = quizRun;
+  const advance = () => {
+    answerTransition = null;
+    if (run !== quizRun || generation !== questionGeneration) return;
+    currentQuestionIndex += 1;
+    if (currentQuestionIndex >= questions.length) { showLoadingThenResult(); return; }
+    questionReadyAt = Date.now() + 120;
+    renderQuestion(); questionTitle.focus({ preventScroll: true }); window.scrollTo(0, 0);
+  };
+  answerTransition = setTimeout(advance, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 170);
 }
 
-function showLoadingThenResult() {
+async function showLoadingThenResult() {
+  const run = quizRun;
+  preloadVersion++;
   progressBar.style.width = "100%";
   showPage("loading");
 
-  setTimeout(() => {
-    showResult();
-  }, 3000);
+  document.querySelector('#loading-status').textContent = '正在準備你的風格插畫。';
+  const rank = rankPersonaScores(scores, primaryCounts);
+  await preparePersonaAssets(rank.leaders);
+  if (run !== quizRun) return;
+  showResult();
 }
 
 function showResult() {
-  if (currentQuestionIndex !== questions.length) return;
+  if (currentQuestionIndex !== questions.length || answers.some(answer => answer === null)) return;
   renderPersonaResults(scores, primaryCounts);
   showPage("result");
   pages.result.querySelector('h2').focus({ preventScroll: true });
@@ -399,6 +510,14 @@ function showResult() {
 }
 
 function restartQuiz() {
+  clearTimeout(answerTransition); answerTransition = null;
+  questionGeneration++; questionReadyAt = 0;
+  atmosphereVersion++;
+  questionAtmosphere.hidden = true;
+  questionAtmosphere.removeAttribute('src');
+  quizRun++; preloadVersion++;
+  answers = Array(questions.length).fill(null);
+  if (window.personaMenuCleanup) window.personaMenuCleanup();
   currentQuestionIndex = 0;
   scores = createEmptyScores();
   primaryCounts = createEmptyScores();
@@ -412,6 +531,15 @@ function restartQuiz() {
 }
 
 startBtn.addEventListener("click", startQuiz);
+previousQuestionBtn.addEventListener('click', previousQuestion);
+questionTitle.addEventListener('click', () => finishTyping(questionTitle));
+questionTitle.addEventListener('keydown', event => {
+  if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); finishTyping(questionTitle); }
+});
+const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+motionPreference.addEventListener?.('change', event => {
+  if (event.matches) { finishTyping(questionTitle); finishTyping(homeIntro); }
+});
 
 
 typeText(homeIntro, homeIntroText, 45);
