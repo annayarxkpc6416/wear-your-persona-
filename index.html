@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
@@ -7,13 +7,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500&display=swap" rel="stylesheet">
   <title>衣格人格 Wear Your Persona</title>
+  <link rel="icon" type="image/png" href="images/brand/wyp-logo-cis.png">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="result-page.css">
 </head>
 <body>
   <main class="app">
     <section id="home-page" class="page active">
       <p class="eyebrow">Style Quiz</p>
-      <img class="home-logo" src="images/png/logo.png" alt="衣格人格 Wear Your Persona">
+      <img class="home-logo" src="images/brand/wyp-logo-cis.png" alt="衣格人格 Wear Your Persona">
       <h1 class="sr-only">衣格人格 Wear Your Persona</h1>
       <p class="intro">用 10 題簡單選擇，找出最接近你的穿搭人格。</p>
       <button id="start-btn" class="primary-btn" type="button">開始測驗</button>
@@ -36,47 +38,11 @@
       <p class="intro">正在整理你的風格偏好。</p>
     </section>
 
-    <section id="result-page" class="page">
-      <div class="result-card">
-        <p class="eyebrow">Your Persona</p>
-        <h2 id="result-title" class="result-title"></h2>
-        <p id="result-english" class="result-english"></p>
-        <p id="result-tagline" class="result-tagline"></p>
-
-        <div class="result-section">
-          <h3 class="result-section-title">人格／穿搭特質</h3>
-          <p id="result-description" class="result-text"></p>
-        </div>
-
-        <div class="result-grid">
-          <div class="result-item">
-            <h4 class="result-item-title">代表色系</h4>
-            <p id="result-colors" class="result-text"></p>
-          </div>
-          <div class="result-item">
-            <h4 class="result-item-title">適合材質</h4>
-            <p id="result-materials" class="result-text"></p>
-          </div>
-          <div class="result-item">
-            <h4 class="result-item-title">推薦單品</h4>
-            <p id="result-items" class="result-text"></p>
-          </div>
-          <div class="result-item">
-            <h4 class="result-item-title">風格關鍵字</h4>
-            <p id="result-keywords" class="result-text"></p>
-          </div>
-        </div>
-
-        <div class="result-section">
-          <h3 class="result-section-title">穿搭建議</h3>
-          <p id="result-tips" class="result-text"></p>
-        </div>
-
-        <button id="restart-btn" class="primary-btn" type="button">重新測驗</button>
-      </div>
-    </section>
+    <section id="result-page" class="page" aria-label="你的衣格人格結果"></section>
   </main>
 
+  <script src="result-content.js"></script>
+  <script src="result-page.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

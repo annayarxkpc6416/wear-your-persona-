@@ -166,6 +166,12 @@ h2 {
   line-height: 1.55;
 }
 
+#loading-page h2,
+#loading-page .intro {
+  font-family: "Noto Serif TC", "GenRyuMin TW", "源流明體", "Source Han Serif TC", FangSong, "仿宋", "STFangsong", "KaiTi", "標楷體", "DFKai-SB", serif;
+  font-weight: 400;
+}
+
 #question-count {
   color: var(--question-color);
 }
