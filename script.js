@@ -316,6 +316,18 @@ let scores = createEmptyScores();
 let primaryCounts = createEmptyScores();
 let isAnswerLocked = false;
 let answers = Array(questions.length).fill(null);
+let optionOrders = [];
+
+function createOptionOrders() {
+  return questions.map(question => {
+    const order = question.options.map((_, index) => index);
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    return order;
+  });
+}
 let quizRun = 0;
 let preloadVersion = 0;
 let answerTransition = null;
@@ -356,6 +368,7 @@ function startQuiz() {
   clearTimeout(answerTransition); answerTransition = null;
   quizRun++;
   answers = Array(questions.length).fill(null);
+  optionOrders = createOptionOrders();
   currentQuestionIndex = 0;
   scores = createEmptyScores();
   primaryCounts = createEmptyScores();
@@ -393,11 +406,13 @@ function renderQuestion() {
   optionsContainer.innerHTML = "";
   optionsContainer.classList.toggle("has-images", question.options.some((option) => option.image));
 
-  question.options.forEach((option, optionIndex) => {
+  (optionOrders[currentQuestionIndex] || question.options.map((_, index) => index)).forEach(optionIndex => {
+    const option = question.options[optionIndex];
     const questionIndex = currentQuestionIndex;
     const button = document.createElement("button");
     button.className = "option-btn";
     button.type = "button";
+    button.dataset.optionIndex = String(optionIndex);
     const selected = answers[questionIndex] === optionIndex;
     button.classList.toggle('is-selected', selected);
     button.setAttribute('aria-pressed', String(selected));
@@ -487,8 +502,9 @@ function chooseOption(optionScores, questionIndex, generation = questionGenerati
   previousQuestionBtn.disabled = true;
   optionsContainer.querySelectorAll("button").forEach((button, index) => {
     button.disabled = true;
-    button.classList.toggle('is-selected', index === optionIndex);
-    button.setAttribute('aria-pressed', String(index === optionIndex));
+    const selected = Number(button.dataset.optionIndex) === optionIndex;
+    button.classList.toggle('is-selected', selected);
+    button.setAttribute('aria-pressed', String(selected));
   });
 
   answers[questionIndex] = optionIndex;
@@ -512,9 +528,8 @@ async function showLoadingThenResult() {
   progressBar.style.width = "100%";
   showPage("loading");
 
-  document.querySelector('#loading-status').textContent = '正在準備你的風格插畫。';
-  const rank = rankPersonaScores(scores, primaryCounts);
-  await preparePersonaAssets(rank.leaders);
+  // Scores are already final. Images load progressively in the result page;
+  // an unavailable image must never hold the completed quiz behind a spinner.
   if (run !== quizRun) return;
   showResult();
 }

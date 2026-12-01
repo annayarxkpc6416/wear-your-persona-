@@ -14,11 +14,12 @@ for (const [file, sha] of Object.entries(invariants)) {
 }
 const elements = new Map();
 let clock=1000,nextTimer=0;
+let createdElement=0;
 const timers=new Map();
 function el(selector) {
   if(!elements.has(selector)){
     const classes=new Set();
-    elements.set(selector,{ textContent:'',innerHTML:'',hidden:false,disabled:false,style:{},attributes:{},children:[],
+    elements.set(selector,{ textContent:'',innerHTML:'',hidden:false,disabled:false,style:{},attributes:{},dataset:{},children:[],
       classList:{add:c=>classes.add(c),remove:c=>classes.delete(c),contains:c=>classes.has(c),toggle(c,on){if(on)classes.add(c);else classes.delete(c)}},
       setAttribute(k,v){this.attributes[k]=v},getAttribute(k){return k==='src'?this.src:this.attributes[k]},removeAttribute(k){delete this.attributes[k];if(k==='src')delete this.src},
       addEventListener(k,fn){this[k]=fn},appendChild(child){this.children.push(child)},focus(){},select(){},replaceChildren(){this.innerHTML=''},
@@ -28,7 +29,7 @@ function el(selector) {
   return elements.get(selector);
 }
 const context=vm.createContext({
-  document:{querySelector:el,createElement:tag=>el('created-'+tag)},
+  document:{querySelector:el,createElement:tag=>el('created-'+tag+'-'+(++createdElement))},
   window:{matchMedia:()=>({matches:true,addEventListener(){}}),scrollTo(){}},navigator:{},Image:class{},
   Date:class extends Date {static now(){return clock}},
   setTimeout:(fn,ms)=>{const id=++nextTimer;timers.set(id,{fn,due:clock+ms});return id},clearTimeout:id=>timers.delete(id),
@@ -63,6 +64,28 @@ run('startQuiz()');assert.notEqual(el('#question-title').textContent,run('questi
 el('#question-title').click();assert.equal(el('#question-title').textContent,run('questions[0].text'));
 advance(2000);assert.equal(el('#question-title').textContent,run('questions[0].text'));
 const renderContext=vm.createContext({});vm.runInContext(resultSource,renderContext);
+// Exercise the real click handlers, including shuffled display-to-score mapping.
+context.rankPersonaScores=renderContext.rankPersonaScores;
+context.preparePersonaAssets=()=>new Promise(()=>{}); // images never finish
+let capturedResult;
+context.renderPersonaResults=(scores,counts)=>{capturedResult=renderContext.rankPersonaScores(scores,counts)};
+el('#options').querySelectorAll=selector=>selector==='button'?el('#options').children.slice(-4):[];
+for(const key of 'ABCDEF') {
+  run('restartQuiz();startQuiz()');
+  const orders=run('JSON.stringify(optionOrders)');
+  for(let q=0;q<10;q++) {
+    const option=run(`questions[${q}].options.reduce((best,option,i,all)=>(option.scores['${key}']||0)>(all[best].scores['${key}']||0)?i:best,0)`);
+    const button=el('#options').children.slice(-4).find(b=>Number(b.dataset.optionIndex)===option);
+    assert(button,'Shuffled option still has its original identity');
+    clock+=130;button.click();advance(180);
+    assert.equal(button.attributes['aria-pressed'],'true');
+    if(q===1){clock+=130;run('previousQuestion()');assert.equal(run('JSON.stringify(optionOrders)'),orders);clock+=130;el('#options').children.slice(-4).find(b=>b.attributes['aria-pressed']==='true').click();advance(180)}
+  }
+  assert(capturedResult.leaders.includes(key),`Real clicks can produce ${key}`);
+  assert(el('#result-page').classList.contains('active'),'Results appear even with indefinitely stalled artwork');
+  assert.equal(capturedResult.total,30);
+}
+console.log('PASS: real shuffled button handlers reach all six personas; back preserves order/selection; stalled images cannot block results.');
 const contentContext={window:{}};vm.runInNewContext(fs.readFileSync('result-content.js','utf8'),contentContext);
 for(const r of Object.values(contentContext.window.WYP_RESULTS)){
  const own=renderContext.personaModeCopy(r,true),other=renderContext.personaModeCopy(r,false);
