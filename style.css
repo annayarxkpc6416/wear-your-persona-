@@ -154,6 +154,13 @@ h2 {
   margin: 0 0 28px;
 }
 
+.atmosphere-scene { position:relative; width:100%; aspect-ratio:21 / 9; margin:0 0 28px; border-radius:8px; overflow:hidden; cursor:pointer; }
+.atmosphere-scene:focus-visible { outline:2px solid #486581; outline-offset:4px; }
+.atmosphere-scene > .question-atmosphere { margin:0; height:100%; object-fit:contain; }
+.atmosphere-layers,.atmosphere-layers img { position:absolute; inset:0; width:100%; height:100%; }
+.atmosphere-layers img { display:block; object-fit:contain; object-position:center; }
+.atmosphere-scene[hidden],.atmosphere-layers[hidden] { display:none; }
+
 .question-atmosphere[hidden],
 #previous-question[hidden] {
   display: none;

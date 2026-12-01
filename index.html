@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
   <title>衣格人格 Wear Your Persona</title>
   <link rel="icon" type="image/png" href="images/brand/wyp-logo-cis.png">
   <link rel="stylesheet" href="style.css">
@@ -29,9 +29,12 @@
           <div id="progress-bar" class="progress-bar"></div>
         </div>
       </div>
-      <img id="question-atmosphere" class="question-atmosphere" width="1260" height="540" alt="" decoding="async" hidden>
+      <div id="question-atmosphere-scene" class="atmosphere-scene" role="button" tabindex="0" aria-label="略過情境動畫並顯示完整題目" hidden>
+        <img id="question-atmosphere" class="question-atmosphere" width="1260" height="540" alt="" decoding="async" hidden>
+        <div class="atmosphere-layers" aria-hidden="true" hidden></div>
+      </div>
       <h2 id="question-title" tabindex="0" aria-describedby="question-reveal-hint"></h2>
-      <span id="question-reveal-hint" class="sr-only">點選題目或按 Enter 可立即顯示全文。</span>
+      <span id="question-reveal-hint" class="sr-only">點選題目或情境圖，或按 Enter，可立即顯示完整文字與圖片。</span>
       <div id="options" class="options"></div>
       <button id="previous-question" class="quiz-back" type="button" hidden disabled>← 上一題</button>
     </section>
@@ -48,6 +51,7 @@
   <script src="result-content.js"></script>
   <script src="result-assets.js"></script>
   <script src="result-page.js"></script>
+  <script src="atmosphere-scenes.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

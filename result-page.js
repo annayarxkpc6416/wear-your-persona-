@@ -53,6 +53,7 @@ function renderPersonaResults(values, primary) {
   const rank = rankPersonaScores(values, primary);
   if (rank.total !== 30) return;
   const esc = personaEscape;
+  const labelColors = { A:"#6E96C8", B:"#F0C8C8", C:"#A0BEDC", D:"#000000", E:"#DCDCDC", F:"#DCC8BE" };
   const copyExploreLabel = '\u98a8\u683c\u63a2\u7d22';
   const copyBrowsingLabel = '\u76ee\u524d\u700f\u89bd\u4e2d';
   const name = key => `${key}｜${data[key].title}`;
@@ -72,7 +73,7 @@ function renderPersonaResults(values, primary) {
   const renderStatistics = own => own ? statistics : `<details class="persona-original-statistics"><summary>你的原始測驗結果</summary>${statistics}</details>`;
   const renderIntro = (key, own) => {
     const r = data[key], size = dimensions[key];
-    return `<div class="persona-hero"><div class="persona-heading"><p class="persona-identity">${own ? `你的${resultLabel(key)}` : '其他風格探索'}</p>${!own ? `<p class="persona-exploration-note">正在探索${esc(r.title)}，此為風格介紹，不會改變你的測驗結果。</p><button class="ui-btn ui-btn-text persona-return" type="button" data-return>返回我的測驗結果</button>` : ''}<div class="persona-letter" aria-hidden="true">${key}</div><h2 id="persona-title-${key}" tabindex="-1">${esc(r.title)}</h2><p class="persona-english">${esc(r.english)}</p><p class="persona-tagline">${esc(r.tagline)}</p><div class="persona-keywords">${r.keywords.map(k => `<span>${esc(k)}</span>`).join('')}</div></div><div class="persona-portrait-wrap"><img class="persona-portrait" width="${size[0]}" height="${size[1]}" fetchpriority="high" src="${esc(r.character)}" alt="${esc(r.title)}完整人物插畫${key === 'B' || key === 'C' ? '，保留原有座椅' : ''}"></div></div>`;
+    return `<div class="persona-hero"><div class="persona-heading" style="--style-label:${labelColors[key]}"><p class="persona-identity">${own ? `你的${resultLabel(key)}` : '其他風格探索'}</p>${!own ? `<p class="persona-exploration-note">正在探索${esc(r.title)}，此為風格介紹，不會改變你的測驗結果。</p><button class="ui-btn ui-btn-text persona-return" type="button" data-return>返回我的測驗結果</button>` : ''}<div class="persona-letter" aria-hidden="true">${key}</div><h2 id="persona-title-${key}" tabindex="-1">${esc(r.title)}</h2><p class="persona-english">${esc(r.english)}</p><p class="persona-tagline">${esc(r.tagline)}</p><div class="persona-keywords">${r.keywords.map(k => `<span>${esc(k)}</span>`).join('')}</div></div><div class="persona-portrait-wrap"><img class="persona-portrait" width="${size[0]}" height="${size[1]}" fetchpriority="high" src="${esc(r.character)}" alt="${esc(r.title)}完整人物插畫${key === 'B' || key === 'C' ? '，保留原有座椅' : ''}"></div></div>`;
   };
   const renderArticle = (key, own) => {
     const r = data[key], copy = personaModeCopy(r, own);
@@ -84,7 +85,7 @@ function renderPersonaResults(values, primary) {
       <section class="persona-block persona-split"><div><h3>代表品牌</h3><h4>${esc(r.brand.name)}</h4><p>${prose(r.brand.description)}</p><a class="ui-btn ui-btn-text" href="${esc(r.brand.url)}" target="_blank" rel="noopener noreferrer">${personaIcon('external')}探索品牌官網</a></div><div><h3>風格人物</h3>${r.people.map(p => `<h4>${esc(p.name)}</h4><p>${prose(p.description)}</p>`).join('')}</div></section>
       <section class="persona-block" id="persona-collection"><div class="persona-collection">${card}<div class="persona-collection-content"><h3>${copy.cardTitle}</h3><div class="persona-collection-actions">${r.collectionCard ? `<a class="ui-btn ui-btn-primary" href="${esc(r.collectionCard)}" download="WYP-${key}-collection-card.webp">${personaIcon('download')}${copy.download}</a>` : ''}<button class="ui-btn ui-btn-secondary" id="persona-share" type="button">${personaIcon('share')}${copy.share}</button>${own ? `<button class="ui-btn ui-btn-text" id="persona-restart" type="button">${personaIcon('restart')}重新探索</button>` : `<button class="ui-btn ui-btn-text" type="button" data-return>${copy.returnLabel}</button>`}</div><p id="persona-share-status" role="status" aria-live="polite"></p><textarea id="persona-share-text" aria-label="可複製的分享內容" readonly hidden></textarea></div></div></section>`;
   };
-  page.innerHTML = `<div class="persona-header-frame"><header class="persona-header"><div class="persona-header-top"><img src="images/brand/wyp-logo-cis.png" width="799" height="906" alt="衣格人格 Wear Your Persona 正式商標"><button id="persona-explore-toggle" class="ui-btn ui-btn-secondary" type="button" aria-haspopup="dialog" aria-controls="persona-style-atlas" aria-expanded="false">${personaIcon('atlas')}探索更多衣格人格</button></div><nav class="persona-quick-nav" aria-label="我的測驗結果">${resultKeys.map(key => `<button type="button" class="ui-btn ui-btn-text persona-quick-choice" data-style="${key}" aria-pressed="${key===selectedKey}"><small>${resultLabel(key)}</small><span>${esc(name(key))}</span></button>`).join('')}</nav><p id="persona-current-style" class="persona-current-style" aria-live="polite"></p></header></div>
+  page.innerHTML = `<div class="persona-header-frame"><header class="persona-header"><div class="persona-header-top"><img src="images/brand/wyp-logo-cis.png" width="799" height="906" alt="衣格人格 Wear Your Persona 正式商標"><button id="persona-explore-toggle" class="ui-btn ui-btn-secondary" type="button" aria-haspopup="dialog" aria-controls="persona-style-atlas" aria-expanded="false">${personaIcon('atlas')}探索更多衣格人格</button></div><nav class="persona-quick-nav" aria-label="我的測驗結果">${resultKeys.map(key => `<button type="button" class="ui-btn ui-btn-text persona-quick-choice" style="--style-label:${labelColors[key]}" data-style="${key}" aria-pressed="${key===selectedKey}"><span>${esc(name(key))}</span></button>`).join('')}</nav><p id="persona-current-style" class="sr-only" aria-live="polite"></p></header></div>
     <div id="persona-view" class="persona-profile" style="--persona-accent:${data[selectedKey].theme.accent}"><div id="persona-intro-host">${renderIntro(selectedKey,true)}</div><section id="persona-statistics" class="persona-statistics" aria-label="原始測驗統計">${renderStatistics(true)}</section><div id="persona-profile-host" role="region" aria-label="風格完整介紹">${renderArticle(selectedKey,true)}</div></div>
     <details class="persona-references"><summary>關於本測驗與設計依據</summary><p>本測驗採主要風格加權 2 分、次要風格加權 1 分的計分方式，透過十道情境題探索使用者的穿搭與審美偏好。六種風格的加權曝光量皆為 20，以降低題庫配分不均造成的偏差。測驗結果僅供穿搭風格探索與參考，非專業心理衡鑑。</p><p>十題總分 30。你的風格分布以各風格原始得分 ÷ 30 × 100 計算，顯示至小數一位，四捨五入後合計可能有差異。</p><p>最高與次高分差兩分以上只突出主要風格；唯一最高分與次高分差一分時顯示次要風格。最高分同分時比較主要風格加分次數，仍相同則並列主要風格；其他最高分同分者保留為同分風格，不將較低分風格列為次要風格。</p><p>計分版本 V2.0。加權曝光量平衡不代表六種風格的實際分型機率相同，也不代表測驗已具備經過驗證的心理計量信效度。風格分布不是人格機率、測驗準確率或心理相似度。</p><p>內容與圖片依提供的交接資料整理；人物風格歸類為專題詮釋，人物資料引用來源仍待補齊。</p><ul>${Object.keys(data).map(k=>`<li><a href="${esc(data[k].brand.url)}" target="_blank" rel="noopener noreferrer">${esc(data[k].brand.name)} 官方網站</a></li>`).join('')}</ul></details>
     <button id="persona-back-top" class="ui-btn ui-btn-secondary" type="button" aria-label="返回頂部" hidden>${personaIcon('top')}<span class="sr-only">返回頂部</span></button>
@@ -130,7 +131,16 @@ function renderPersonaResults(values, primary) {
   function updateCurrent() {
     const own=resultKeys.includes(selectedKey);
     currentStyle.textContent=`${own?resultLabel(selectedKey):'正在探索'} · ${name(selectedKey)}`;
-    page.querySelectorAll('.persona-quick-choice').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.style===selectedKey)));
+    page.querySelectorAll('.persona-quick-choice').forEach(button=>{
+      button.setAttribute('aria-pressed',String(button.dataset.style===selectedKey));
+      button.setAttribute('aria-label',`${name(button.dataset.style)}\uff0c${resultLabel(button.dataset.style)}`);
+      button.classList.toggle('persona-choice-enter',button.dataset.style===selectedKey);
+    });
+    const selected=page.querySelector('.persona-quick-choice[aria-pressed="true"]');
+    const nav=page.querySelector('.persona-quick-nav');
+    const selectedRect=selected?.getBoundingClientRect(),navRect=nav.getBoundingClientRect();
+    if(selectedRect?.right>navRect.right)nav.scrollLeft+=selectedRect.right-navRect.right;
+    else if(selectedRect?.left<navRect.left)nav.scrollLeft-=navRect.left-selectedRect.left;
     atlas.querySelectorAll('.persona-atlas-choice').forEach(button=>{if(button.dataset.style===selectedKey)button.setAttribute('aria-current','true');else button.removeAttribute('aria-current')});
   }
   async function selectProfile(key) {

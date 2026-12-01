@@ -327,9 +327,17 @@ const atmosphereSources = {
   5: 'images/atmosphere/q6-cafe-atmosphere.webp',
   8: 'images/atmosphere/q9-night-street-atmosphere.webp'
 };
+const questionScene = window.createAtmosphereScene?.(questionAtmosphere, atmosphereSources);
 const atmospherePreloads = new Map();
 let atmosphereVersion = 0;
+function revealQuestionAtmosphere() {
+  if (!questionScene && !questionAtmosphere.hidden && questionAtmosphere.complete && questionAtmosphere.naturalWidth) {
+    questionAtmosphere.classList.add('is-image-entering');
+  }
+}
+questionAtmosphere.addEventListener('load', revealQuestionAtmosphere);
 questionAtmosphere.addEventListener('error', () => {
+  questionAtmosphere.classList.remove('is-image-entering');
   questionAtmosphere.hidden = true;
   questionAtmosphere.removeAttribute('src');
 });
@@ -344,6 +352,7 @@ function showPage(pageName) {
 }
 
 function startQuiz() {
+  questionScene?.reset();
   clearTimeout(answerTransition); answerTransition = null;
   quizRun++;
   answers = Array(questions.length).fill(null);
@@ -366,9 +375,13 @@ function renderQuestion() {
   previousQuestionBtn.disabled = currentQuestionIndex === 0;
   previousQuestionBtn.hidden = currentQuestionIndex === 0;
   const atmosphere = atmosphereSources[currentQuestionIndex];
-  if (atmosphere) {
+  questionAtmosphere.classList.remove('is-image-entering');
+  if (questionScene) {
+    questionScene.show(currentQuestionIndex);
+  } else if (atmosphere) {
     if (questionAtmosphere.getAttribute('src') !== atmosphere) questionAtmosphere.src = atmosphere;
     questionAtmosphere.hidden = false;
+    revealQuestionAtmosphere();
   } else {
     questionAtmosphere.hidden = true;
     questionAtmosphere.removeAttribute('src');
@@ -418,6 +431,11 @@ async function scheduleAtmospherePreload() {
   const images = [...optionsContainer.querySelectorAll('img')].slice(0, 2);
   await Promise.all(images.map(img => img.decode ? img.decode().catch(() => {}) : Promise.resolve()));
   if (version !== atmosphereVersion) return;
+  if (questionScene) {
+    atmospherePreloads.set(upcoming, true);
+    questionScene.preload(currentQuestionIndex + 1);
+    return;
+  }
   const image = new Image();
   image.fetchPriority = 'low'; image.decoding = 'async';
   atmospherePreloads.set(upcoming, image);
@@ -510,6 +528,7 @@ function showResult() {
 }
 
 function restartQuiz() {
+  questionScene?.reset();
   clearTimeout(answerTransition); answerTransition = null;
   questionGeneration++; questionReadyAt = 0;
   atmosphereVersion++;
@@ -532,9 +551,18 @@ function restartQuiz() {
 
 startBtn.addEventListener("click", startQuiz);
 previousQuestionBtn.addEventListener('click', previousQuestion);
-questionTitle.addEventListener('click', () => finishTyping(questionTitle));
+function finishQuestionPresentation() {
+  finishTyping(questionTitle);
+  questionScene?.finish();
+}
+questionTitle.addEventListener('click', finishQuestionPresentation);
 questionTitle.addEventListener('keydown', event => {
-  if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); finishTyping(questionTitle); }
+  if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); finishQuestionPresentation(); }
+});
+const atmosphereSceneElement = document.querySelector('#question-atmosphere-scene');
+atmosphereSceneElement?.addEventListener('click', finishQuestionPresentation);
+atmosphereSceneElement?.addEventListener('keydown', event => {
+  if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); finishQuestionPresentation(); }
 });
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 motionPreference.addEventListener?.('change', event => {

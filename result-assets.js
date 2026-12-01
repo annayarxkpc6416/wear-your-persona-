@@ -50,7 +50,11 @@ async function preparePersonaAssets(keys) {
 
 function installPersonaImageRecovery(root) {
   root.querySelectorAll('.persona-profile img').forEach(img => {
+    const revealPortrait = () => {
+      if (img.classList.contains('persona-portrait') && img.naturalWidth) img.classList.add('is-image-entering');
+    };
     const showFailure = () => {
+      img.classList.remove('is-image-entering');
       img.classList.add('persona-image-failed');
       if (img.nextElementSibling?.classList.contains('persona-image-retry')) return;
       const retry = document.createElement('button');
@@ -66,9 +70,11 @@ function installPersonaImageRecovery(root) {
     };
     img.addEventListener('error', showFailure);
     img.addEventListener('load', () => {
+      revealPortrait();
       img.classList.remove('persona-image-failed');
       if (img.nextElementSibling?.classList.contains('persona-image-retry')) img.nextElementSibling.remove();
     });
     if (img.complete && !img.naturalWidth) showFailure();
+    else if (img.complete) revealPortrait();
   });
 }
