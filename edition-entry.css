@@ -21,13 +21,13 @@
   -webkit-mask:var(--entry-art) center / contain no-repeat;
   mask:var(--entry-art) center / contain no-repeat;
 }
-.edition-portrait-women { --entry-art:url("images/entry/entry-women.png"); }
-.edition-portrait-men { --entry-art:url("images/entry/entry-men.png"); }
+.edition-portrait-women { --entry-art:url("images/entry/entry-women.webp"); }
+.edition-portrait-men { --entry-art:url("images/entry/entry-men.webp"); }
 .edition-copy { display:flex; flex-direction:column; gap:9px; margin-top:12px; }
 .edition-label { font-size:clamp(17px,2.2vw,23px); font-weight:500; letter-spacing:.14em; }
 .edition-english { color:var(--muted); font:400 clamp(10px,1.4vw,13px)/1.6 Georgia,serif; letter-spacing:.06em; }
-#direction-page.active .edition-portrait { animation:editionFade .9s ease-out both; }
-#direction-page.active .edition-copy { animation:editionFade .65s ease-out .65s both; }
+#direction-page.entry-art-loading .edition-choice { opacity:0; pointer-events:none; }
+#direction-page.active.entry-art-ready .edition-choice { animation:editionFade .9s ease-out both; }
 #direction-back { align-self:center; min-height:44px; font-weight:400; color:var(--muted); }
 #version-indicator { font-size:.8rem; margin:0 0 .6rem; }
 @keyframes editionFade { from { opacity:0; } to { opacity:1; } }
@@ -38,6 +38,6 @@
   .edition-intro { font-size:11px; }
 }
 @media(prefers-reduced-motion:reduce) {
-  #direction-page.active :is(.edition-portrait,.edition-copy) { animation:none; }
+  #direction-page.active.entry-art-ready .edition-choice { animation:none; }
   .edition-choice { transition:none; }
 }

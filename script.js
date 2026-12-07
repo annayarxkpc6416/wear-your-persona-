@@ -7,6 +7,18 @@ const pages = {
 };
 
 const startBtn = document.querySelector("#start-btn");
+// Decode both preloaded mask assets before revealing each image/text group.
+// This starts on the home page and never delays entering the selection page.
+pages.direction.classList.add('entry-art-loading');
+const entryArtworkReady = Promise.all(['women','men'].map(edition => new Promise(resolve => {
+  const image = new Image();
+  image.fetchPriority = 'high';
+  image.onload = () => image.decode().catch(() => {}).then(resolve);
+  image.onerror = resolve;
+  image.src = `images/entry/entry-${edition}.webp`;
+}))).then(() => {
+  pages.direction.classList.replace('entry-art-loading','entry-art-ready');
+});
 const questionCount = document.querySelector("#question-count");
 const questionTitle = document.querySelector("#question-title");
 const optionsContainer = document.querySelector("#options");

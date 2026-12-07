@@ -12,7 +12,7 @@ window.WYP_MEN_RESULTS={
       "accent": "#486581"
     },
     "character": "images/men/variants/pose-v3/results/A/character.webp",
-    "collectionCard": "images/men/variants/pose-v3/cards/A.webp",
+    "collectionCard": "images/men/collection-cards/a-unified-v1.webp",
     "description": [
       "你的穿搭偏好傾向乾淨的線條、精準的剪裁與低對比配色。不需要繁複的裝飾，一件比例得宜的外套，就足以讓整體造型成立。",
       "以黑白灰建立秩序，讓霧藍帶入一點冷調變化；透過面料、肩線與細節展現質感，而非依賴醒目的標誌。"
@@ -86,7 +86,12 @@ window.WYP_MEN_RESULTS={
       "url": "https://www.therow.com/",
       "description": "The Row 以克制設計、精緻面料與俐落剪裁，呈現低調而講究比例的男裝。"
     },
-    "people": []
+    "people": [
+      {
+        "name": "孔劉 Gong Yoo",
+        "description": "俐落剪裁與低對比配色，透過乾淨線條和合身比例呈現沉穩質感。"
+      }
+    ]
   },
   "B": {
     "title": "古典雅紳系",
@@ -101,7 +106,7 @@ window.WYP_MEN_RESULTS={
       "accent": "#803c49"
     },
     "character": "images/men/selected/b-v3-both-armrests/character.webp",
-    "collectionCard": "images/men/selected/b-v3-both-armrests/card.webp",
+    "collectionCard": "images/men/collection-cards/b-unified-v1.webp",
     "description": [
       "你的穿搭偏好帶有古典服飾的年代感，從襯衫領型、高腰褶襉到背心的層次，都能成為造型的細節。",
       "奶油白、酒紅與復古棕彼此呼應，將歷史感融入現代日常。重點不是穿得像某個年代，而是擷取經典輪廓，形成自己的風格。"
@@ -175,7 +180,12 @@ window.WYP_MEN_RESULTS={
       "url": "https://www.viviennewestwood.com/",
       "description": "Vivienne Westwood 結合歷史服裝語彙、英式剪裁與不拘一格的搭配，讓古典元素融入現代男裝。"
     },
-    "people": []
+    "people": [
+      {
+        "name": "湯姆·霍蘭德 Tom Holland",
+        "description": "合身西裝、針織層次與經典皮件，呈現帶有年輕感的雅紳穿搭。"
+      }
+    ]
   },
   "C": {
     "title": "風流雅痞系",
@@ -190,7 +200,7 @@ window.WYP_MEN_RESULTS={
       "accent": "#934755"
     },
     "character": "images/men/selected/c-lounge/character.webp",
-    "collectionCard": "images/men/selected/c-lounge/card.webp",
+    "collectionCard": "images/men/collection-cards/c-unified-v1.webp",
     "description": [
       "你的穿搭偏好重視精緻比例、光澤與視覺反差。敞領襯衫、微喇叭褲與金屬飾品，都能讓造型成為視線的焦點。",
       "黑色的俐落與香檳緞面的光澤相互襯托，偶爾加入淡粉或珍珠白，讓性感與精緻並存。張揚不等於堆砌，懂得安排焦點才是風流雅痞的關鍵。"
@@ -264,7 +274,12 @@ window.WYP_MEN_RESULTS={
       "url": "https://www.ysl.com/",
       "description": "Saint Laurent 以俐落剪裁、光澤材質與搖滾風格，展現精緻而張揚的男裝輪廓。"
     },
-    "people": []
+    "people": [
+      {
+        "name": "奧斯汀·巴特勒 Austin Butler",
+        "description": "開領襯衫、修長剪裁與皮革單品，營造隨性而精緻的雅痞氣質。"
+      }
+    ]
   },
   "D": {
     "title": "暗夜詩人系",
@@ -279,7 +294,7 @@ window.WYP_MEN_RESULTS={
       "accent": "#652C36"
     },
     "character": "images/men/variants/pose-v3/results/D/character.webp",
-    "collectionCard": "images/men/variants/pose-v3/cards/D.webp",
+    "collectionCard": "images/men/collection-cards/d-unified-v1.webp",
     "description": [
       "你的穿搭偏好傾向深色調、不對稱線條與流動的衣襬。長外套、垂墜襯衫與寬褲之間的層次，讓深色造型不再只是單一色塊。",
       "以炭灰、墨黑建立基底，再用深藍或暗紅拉開色彩層次。讓布料在走動時自然變化，呈現低調而富有藝術性的輪廓。"
@@ -353,7 +368,12 @@ window.WYP_MEN_RESULTS={
       "url": "https://anndemeulemeester.com/",
       "description": "Ann Demeulemeester 透過深色調、流動剪裁與材質對比，呈現詩意而有層次的服裝。"
     },
-    "people": []
+    "people": [
+      {
+        "name": "李洙赫 Lee Soo-hyuk",
+        "description": "深色層次、修長輪廓與俐落長外套，展現冷調而帶戲劇感的造型。"
+      }
+    ]
   },
   "E": {
     "title": "都市機能系",
@@ -368,7 +388,7 @@ window.WYP_MEN_RESULTS={
       "accent": "#51583c"
     },
     "character": "images/men/selected/e-v2/character.webp",
-    "collectionCard": "images/men/selected/e-v2/card.webp",
+    "collectionCard": "images/men/collection-cards/e-unified-v1.webp",
     "description": [
       "你的穿搭偏好結合工裝結構、寬版輪廓與實用細節。多口袋長褲、機能背心與斜背包既能構成造型，也能回應日常行動需求。",
       "以軍綠、工裝棕、黑色與冷灰建立都市色彩，透過不同材質與疊穿增加層次。實用性與視覺表現並不衝突。"
@@ -442,7 +462,12 @@ window.WYP_MEN_RESULTS={
       "url": "https://www.carhartt-wip.com/",
       "description": "Carhartt WIP 將工裝結構、寬版比例與實用口袋融入街頭日常。"
     },
-    "people": []
+    "people": [
+      {
+        "name": "小賈斯汀 Justin Bieber",
+        "description": "寬鬆外套、休閒長褲與球鞋，以寬版比例和實用配件呈現街頭感。"
+      }
+    ]
   },
   "F": {
     "title": "隨性自在系",
@@ -457,7 +482,7 @@ window.WYP_MEN_RESULTS={
       "accent": "#725d45"
     },
     "character": "images/men/variants/pose-v3/results/F/character.webp",
-    "collectionCard": "images/men/variants/pose-v3/cards/F.webp",
+    "collectionCard": "images/men/collection-cards/f-unified-v1.webp",
     "description": [
       "你的穿搭偏好著重舒適的比例、柔和線條與自然材質。寬鬆襯衫、棉麻長褲及柔軟針織，能形成不過度修飾的日常造型。",
       "燕麥白、亞麻米與霧藍營造柔和的色彩關係，讓面料的肌理與自然垂墜成為視覺重點。自在並不等於隨便，適當的比例仍能使造型完整。"
@@ -531,6 +556,11 @@ window.WYP_MEN_RESULTS={
       "url": "https://www.lemaire.fr/",
       "description": "Lemaire 以自然色調、舒適輪廓與細膩材質，呈現不過度修飾的日常穿搭。"
     },
-    "people": []
+    "people": [
+      {
+        "name": "許光漢 Greg Hsu",
+        "description": "柔和色調、寬鬆襯衫與自然垂墜的褲型，呈現輕鬆自在的日常穿搭。"
+      }
+    ]
   }
 };
