@@ -75,26 +75,43 @@ const previousQuestionBtn = document.querySelector('#previous-question');
 const nextQuestionBtn = document.querySelector('#next-question');
 const status = document.querySelector('#selection-status');
 const feedback = document.querySelector('#question-feedback');
-const atmosphereSources = {5:'images/atmosphere/q6-cafe-atmosphere.webp',8:'images/atmosphere/q9-night-street-atmosphere.webp'};
+const atmosphereSources = {5:'images/atmosphere/q6-cafe-atmosphere.webp',6:'images/atmosphere/q7-closet-atmosphere.webp',8:'images/atmosphere/q9-night-street-atmosphere.webp'};
 const questionScene = window.createAtmosphereScene(document.querySelector('#question-atmosphere'), atmosphereSources);
 const escapeHTML = personaEscape;
 function showPage(name){Object.values(pages).forEach(p=>p.classList.remove('active'));pages[name].classList.add('active');document.querySelector('.app').classList.toggle('showing-quiz',name==='quiz')}
 function startQuiz(){engine=window.createV42Engine();currentQuestionIndex=0;trialMode=document.querySelector('#trial-mode').checked;questionScene.reset();document.querySelector('.app').classList.remove('showing-results');showPage('quiz');renderQuestion()}
 const neutralOptions=document.querySelector('#neutral-options');
+let presentationTicket=0,isScenePresenting=false,finishSceneRequested=false;
 function updateSelection(message=''){
  const i=currentQuestionIndex,q=i===9?engine.q10:engine.D.questions[i];
  document.querySelectorAll('#quiz-page .option-btn').forEach(b=>{const selected=engine.answers[i].includes(Number(b.dataset.optionIndex));b.classList.toggle('is-selected',selected);b.setAttribute('aria-pressed',String(selected))});
  document.querySelector('#selection-count').textContent=`${engine.answers[i].length} / ${q.max}`;
  status.textContent=message||(i===9&&engine.q10Reset?'前面的答案已修改，第十題已更新，請重新選擇。':i===9&&q.kind==='low'?'目前線索較少，可補充選擇。':engine.skips[i]?'此題已略過':`最多選 ${q.max} 項`);
  status.classList.toggle('is-limit',!!message);
- nextQuestionBtn.disabled=!engine.answers[i].length&&!engine.skips[i];
+ nextQuestionBtn.disabled=isScenePresenting||(!engine.answers[i].length&&!engine.skips[i]);
 }
 function renderQuestion(animate=true){
  const i=currentQuestionIndex,q=i===9?engine.nextQuestion():engine.D.questions[i];
+ const ticket=++presentationTicket;
+ finishSceneRequested=false;questionTitle.style.minHeight='';
+ const stem=i===2?'不考慮衣服款式，你最願意穿哪些顏色？':q.stem;
+ const helper=document.querySelector('#question-helper');
+ helper.hidden=![2,4].includes(i);helper.textContent=i===2?'可選一至五色，不必選滿。':i===4?'點擊圖片左上角的放大鏡，可查看材質細節。':'';
+ isScenePresenting=i===6&&animate;
+ pages.quiz.classList.toggle('is-scene-presenting',isScenePresenting);
  document.querySelector('#quiz-page').dataset.question=String(i+1);
  document.querySelector('.app').dataset.question=String(i+1);
  questionCount.textContent=`Question ${i+1} / 10 · ${q.title}`;
- if(animate){typeText(questionTitle,q.stem,45);questionScene.show(i)}
+ if(animate){
+  if(isScenePresenting){finishTyping(questionTitle);questionTitle.textContent=stem;questionTitle.style.minHeight=questionTitle.getBoundingClientRect().height+'px';typingFullTexts.set(questionTitle,stem);questionTitle.textContent='';}
+  else typeText(questionTitle,stem,45);
+  questionTitle.setAttribute('aria-label',stem);
+  Promise.resolve(questionScene.show(i)).then(()=>{
+   if(i!==6||ticket!==presentationTicket||currentQuestionIndex!==i)return;
+   isScenePresenting=false;pages.quiz.classList.remove('is-scene-presenting');
+   if(finishSceneRequested)questionTitle.textContent=stem;else typeText(questionTitle,stem,45);updateSelection();
+  });
+ }
  progressBar.style.width=`${i*10}%`;
  previousQuestionBtn.hidden=false;previousQuestionBtn.disabled=i===0;
  optionsContainer.replaceChildren();neutralOptions.replaceChildren();
@@ -113,14 +130,13 @@ function renderQuestion(animate=true){
    b.classList.add('text-only-choice');pair.append(b);
   }else if(i===2&&!o.c){b.classList.add('text-only-choice');optionsContainer.append(b)}else if(isNeutral){neutralOptions.append(b)}else if(i===4&&src){
    const card=document.createElement('div');card.className='material-card';card.append(b);
-   const zoom=document.createElement('button');zoom.type='button';zoom.className='material-zoom';zoom.textContent='放大查看';zoom.setAttribute('aria-label',`放大查看：${o.t}`);zoom.addEventListener('click',()=>openMaterial(src,o.t,zoom));card.append(zoom);optionsContainer.append(card);
+   const zoom=document.createElement('button');zoom.type='button';zoom.className='material-zoom';zoom.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5.5 5.5M7 10h6M10 7v6"/></svg>';zoom.setAttribute('aria-label',`放大查看：${o.t}`);zoom.addEventListener('click',()=>openMaterial(src,o.t,zoom));card.append(zoom);optionsContainer.append(card);
   }else optionsContainer.append(b);
  });
  neutralOptions.hidden=!neutralOptions.children.length;
  document.querySelector('#trial-feedback').hidden=!trialMode;feedback.value=engine.notes[i];
  nextQuestionBtn.textContent=i===9?'查看結果':'下一題';
- let scene=document.querySelector('#v42-q7-scene');if(!scene){scene=document.createElement('img');scene.id='v42-q7-scene';scene.className='question-atmosphere';scene.alt='';optionsContainer.before(scene)}scene.hidden=i!==6;if(i===6)scene.src='images/v42/q07/q7_scene.webp';
- if(i===4)questionScene.preload(5);if(i===7)questionScene.preload(8);
+ if(i===4)questionScene.preload(5);if(i===5)questionScene.preload(6);if(i===7)questionScene.preload(8);
  updateSelection();
 }
 const materialDialog=document.querySelector('#material-dialog');let materialOpener=null;
@@ -139,11 +155,11 @@ function resultEditButton(){return '<button type="button" class="ui-btn ui-btn-t
 function bindV42Controls(page){page.querySelector('[data-export]')?.addEventListener('click',exportTrial);page.querySelector('[data-edit]')?.addEventListener('click',()=>{currentQuestionIndex=9;showPage('quiz');renderQuestion()})}
 function renderInsufficientResult(s){const page=pages.result;page.onclick=null;document.querySelector('.app').classList.add('showing-results');page.innerHTML=`<div class="v42-insufficient"><h2 tabindex="-1">資訊不足</h2><p>目前的作答線索還不足以判定風格，試著補充前面的選擇。</p>${resultEditButton()}<button type="button" class="ui-btn ui-btn-text" data-restart>重新探索</button>${v42TrialDetails(s)}</div>`;bindV42Controls(page);page.querySelector('[data-restart]').addEventListener('click',restartQuiz)}
 function exportTrial(){const s=engine.decision(),qs=[...engine.D.questions,engine.q10];const record={version:'V4.2',answers:engine.answers,optionIds:qs.map((q,i)=>engine.answers[i].map(j=>q.opts[j].id)),skips:engine.skips,notes:engine.notes,q10:engine.q10,key:engine.key10,result:s,suggestions:[...engine.contextLines(),...engine.needLines()]};const blob=new Blob(['\ufeff衣格人格 V4.2 試測紀錄\n'+JSON.stringify(record,null,2)],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='衣格人格_V4.2_作答紀錄.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-function restartQuiz(){questionScene.reset();engine=window.createV42Engine();currentQuestionIndex=0;window.personaMenuCleanup?.();document.querySelector('.app').classList.remove('showing-results');pages.result.replaceChildren();showPage('home');typeText(homeIntro,homeIntroText,45)}
+function restartQuiz(){presentationTicket++;isScenePresenting=false;pages.quiz.classList.remove('is-scene-presenting');questionScene.reset();engine=window.createV42Engine();currentQuestionIndex=0;window.personaMenuCleanup?.();document.querySelector('.app').classList.remove('showing-results');pages.result.replaceChildren();showPage('home');typeText(homeIntro,homeIntroText,45)}
 startBtn.addEventListener('click',startQuiz);previousQuestionBtn.addEventListener('click',previousQuestion);nextQuestionBtn.addEventListener('click',nextQuestion);
 document.querySelector('#skip-question').addEventListener('click',()=>{engine.skip(currentQuestionIndex);nextQuestion()});
 feedback.addEventListener('input',()=>engine.notes[currentQuestionIndex]=feedback.value);
-function finishQuestionPresentation(){finishTyping(questionTitle);questionScene.finish()}
+function finishQuestionPresentation(){finishSceneRequested=true;finishTyping(questionTitle);questionScene.finish()}
 questionTitle.addEventListener('click',finishQuestionPresentation);
 document.querySelector('#question-atmosphere-scene').addEventListener('click',finishQuestionPresentation);
 for(const el of [questionTitle,document.querySelector('#question-atmosphere-scene')])el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();finishQuestionPresentation()}});

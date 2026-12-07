@@ -4,12 +4,13 @@ window.createAtmosphereScene = (image, sources) => {
   const overlay = root.querySelector('.atmosphere-layers');
   const layers = {
     5: ['q6-00-background.webp', 'q6-01-table.webp', 'q6-02-book.webp', 'q6-03-coffee.webp'],
+    6: ['q7-00-background.webp', 'q7-01-clothes.webp'],
     8: ['q9-00-background.webp', 'q9-01-streetlights.webp', 'q9-02-reflections.webp']
   };
   const delays = { 5: [0, 300, 700, 1100], 8: [0, 400, 1000] };
   const cache = new Map(), ready = new Map(), visited = new Set();
   const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let generation = 0, animations = [];
+  let generation = 0, animations = [], finishPending = null;
   const paths = index => layers[index]?.map(name => `images/atmosphere/layers/${name}`) || [];
   function load(src) {
     if (cache.has(src)) return cache.get(src);
@@ -40,6 +41,7 @@ window.createAtmosphereScene = (image, sources) => {
     animations.forEach(animation => animation.cancel()); animations = [];
     overlay.hidden = true; overlay.replaceChildren();
     image.hidden = false;
+    if (finishPending) { const done=finishPending;finishPending=null;done(); }
   }
   function show(index) {
     stop();
@@ -50,6 +52,28 @@ window.createAtmosphereScene = (image, sources) => {
     if (image.getAttribute('src') !== src) image.src = src;
     const seen = visited.has(index); visited.add(index);
     if (seen || preference.matches || typeof image.animate !== 'function') return;
+    if (index === 6) {
+      // Q7 uses the same registered layer lifecycle, duration and easing as Q6/Q9.
+      const ticket=generation;
+      image.hidden=true;
+      return new Promise(resolve=>{
+        finishPending=resolve;
+        const reveal=success=>{
+          if(ticket!==generation)return;
+          if(!success||preference.matches){stop();return;}
+          const nodes=paths(index).map(path=>ready.get(path));
+          nodes.forEach(node=>{node.style.opacity='0';overlay.appendChild(node)});
+          overlay.hidden=false;
+          animations=nodes.map((node,position)=>node.animate(
+            [{opacity:0},{opacity:1}],
+            {duration:1400,delay:position?1700:0,easing:'ease-in-out',fill:'forwards'}
+          ));
+          Promise.all(animations.map(a=>a.finished.catch(()=>{}))).then(()=>{if(ticket===generation)stop()});
+        };
+        const list=[src,...paths(index)];
+        if(list.every(path=>ready.has(path)))reveal(true);else preload(index).then(reveal);
+      });
+    }
     const list = paths(index);
     // A slow connection keeps the original still image instead of revealing late.
     if (![src, ...list].every(path => ready.has(path))) { preload(index); return; }
