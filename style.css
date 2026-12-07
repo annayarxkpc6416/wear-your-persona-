@@ -454,3 +454,13 @@ h2 {
     font-size: 16px;
   }
 }
+.v42-navigation { display:flex; flex-wrap:wrap; gap:12px; margin:20px 0; align-items:center; }
+.v42-navigation .primary-btn { margin:0; }
+.v42-trial { display:block; margin:20px 0; font-size:14px; }
+.v42-swatch { display:inline-block; flex-shrink:0; width:32px; height:32px; border:1px solid var(--line); border-radius:50%; }
+#question-feedback { width:100%; min-height:90px; box-sizing:border-box; font:inherit; }
+#selection-status { font-size:14px; line-height:1.7; min-height:24px; }
+.option-btn { overflow-wrap:anywhere; }
+.v42-result-context h2 { font-size:24px; }
+#skip-question { font:inherit; font-size:16px; min-height:44px; min-width:44px; border:0; border-bottom:1px solid var(--line); background:transparent; color:var(--accent-dark); cursor:pointer; }
+#skip-question:focus-visible { outline:2px solid var(--accent-dark); outline-offset:4px; }

@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="result-page.css">
   <link rel="stylesheet" href="ui-controls.css">
+  <link rel="stylesheet" href="quiz-layout.css">
 </head>
 <body>
   <main class="app">
@@ -19,6 +20,7 @@
       <img class="home-logo" src="images/brand/wyp-logo-cis.png" alt="衣格人格 Wear Your Persona">
       <h1 class="sr-only">衣格人格 Wear Your Persona</h1>
       <p class="intro">用 10 題簡單選擇，找出最接近你的穿搭人格。</p>
+      <input id="trial-mode" type="checkbox" hidden aria-label="試測模式">
       <button id="start-btn" class="primary-btn" type="button">開始測驗</button>
     </section>
 
@@ -35,8 +37,19 @@
       </div>
       <h2 id="question-title" tabindex="0" aria-describedby="question-reveal-hint"></h2>
       <span id="question-reveal-hint" class="sr-only">點選題目或情境圖，或按 Enter，可立即顯示完整文字與圖片。</span>
-      <div id="options" class="options"></div>
-      <button id="previous-question" class="quiz-back" type="button" hidden disabled>← 上一題</button>
+
+      <div id="options" class="options" role="group" aria-labelledby="question-title"></div>
+      <div id="neutral-options" class="neutral-options" role="group" aria-label="其他選項"></div>
+      <details id="trial-feedback" hidden><summary>選填｜題目回饋</summary><textarea id="question-feedback" aria-label="題目回饋"></textarea></details>
+      <div id="quiz-actions" class="quiz-actions">
+        <p id="selection-status" role="status" aria-live="polite" aria-atomic="true"></p>
+        <div class="quiz-action-buttons">
+          <button id="previous-question" class="quiz-back" type="button" disabled>上一題</button>
+          <span id="selection-count" aria-hidden="true"></span>
+          <button id="skip-question" class="quiz-back" type="button">略過</button>
+          <button id="next-question" class="primary-btn" type="button">下一題</button>
+        </div>
+      </div>
     </section>
 
     <section id="loading-page" class="page">
@@ -48,10 +61,15 @@
     <section id="result-page" class="page" aria-label="你的衣格人格結果"></section>
   </main>
 
+  <dialog id="material-dialog" aria-labelledby="material-caption">
+    <button id="close-material" class="ui-btn ui-btn-secondary" type="button">關閉放大圖</button>
+    <img id="material-preview" alt=""><p id="material-caption"></p>
+  </dialog>
   <script src="result-content.js"></script>
   <script src="result-assets.js"></script>
   <script src="result-page.js"></script>
   <script src="atmosphere-scenes.js"></script>
+  <script src="v42-engine.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

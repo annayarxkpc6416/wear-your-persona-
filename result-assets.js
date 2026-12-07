@@ -64,7 +64,10 @@ function installPersonaImageRecovery(root) {
         const src = img.getAttribute('src');
         personaAssetCache.delete(src);
         img.classList.remove('persona-image-failed'); retry.remove();
-        img.src = src;
+        // WebKit can retain a failed request for the same URL; a retry must fetch again.
+        const retryUrl = new URL(src, document.baseURI);
+        retryUrl.searchParams.set('wyp_retry', String(Date.now()));
+        img.src = retryUrl.href;
       });
       img.insertAdjacentElement('afterend', retry);
     };

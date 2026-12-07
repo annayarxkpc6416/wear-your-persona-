@@ -355,9 +355,9 @@ window.WYP_RESULTS = {
         "description": "透過雙層裙襬營造動態張力。"
       },
       {
-        "image": "images/results/D/book.webp",
-        "name": "復古精裝書",
-        "description": "風格道具，強化文學氛圍。"
+        "image": "images/results/D/asymmetric-shoulder-bag-v42.webp",
+        "name": "不對稱皮革肩背包",
+        "description": "以不對稱輪廓與自然皮革皺褶，延伸深色穿搭的詩意層次。"
       },
       {
         "image": "images/results/D/boots.webp",
@@ -555,7 +555,7 @@ window.WYP_RESULTS = {
         "description": "提供活動空間與輕盈輪廓。"
       },
       {
-        "image": "images/results/F/handbag.webp",
+        "image": "images/results/F/tote-no-flowers-v42.webp",
         "name": "編織托特包",
         "description": "以天然編織紋理增加生活氣息。"
       },
