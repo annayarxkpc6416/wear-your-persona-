@@ -1,6 +1,7 @@
 const pages = {
   home: document.querySelector("#home-page"),
   quiz: document.querySelector("#quiz-page"),
+  direction: document.querySelector('#direction-page'),
   loading: document.querySelector("#loading-page"),
   result: document.querySelector("#result-page")
 };
@@ -68,6 +69,8 @@ function typeText(element, text, speed = 30) {
   });
 }
 
+let activeVersion = null;
+const femaleResults=window.WYP_RESULTS;
 let engine = window.createV42Engine();
 let currentQuestionIndex = 0;
 let trialMode = false;
@@ -76,10 +79,10 @@ const nextQuestionBtn = document.querySelector('#next-question');
 const status = document.querySelector('#selection-status');
 const feedback = document.querySelector('#question-feedback');
 const atmosphereSources = {5:'images/atmosphere/q6-cafe-atmosphere.webp',6:'images/atmosphere/q7-closet-atmosphere.webp',8:'images/atmosphere/q9-night-street-atmosphere.webp'};
-const questionScene = window.createAtmosphereScene(document.querySelector('#question-atmosphere'), atmosphereSources);
+const questionScene = window.createAtmosphereScene(document.querySelector('#question-atmosphere'), atmosphereSources, {scene:index=>activeVersion==='men'?window.WYP_MEN_SCENES?.[index+1]:null});
 const escapeHTML = personaEscape;
 function showPage(name){Object.values(pages).forEach(p=>p.classList.remove('active'));pages[name].classList.add('active');document.querySelector('.app').classList.toggle('showing-quiz',name==='quiz')}
-function startQuiz(){engine=window.createV42Engine();currentQuestionIndex=0;trialMode=document.querySelector('#trial-mode').checked;questionScene.reset();document.querySelector('.app').classList.remove('showing-results');showPage('quiz');renderQuestion()}
+function startQuiz(version='women'){activeVersion=version==='men'?'men':'women';window.WYP_RESULTS=activeVersion==='men'?window.WYP_MEN_RESULTS:femaleResults;document.documentElement.dataset.version=activeVersion;document.querySelector('#version-indicator').textContent=activeVersion==='men'?'男性穿搭':'女性穿搭';engine=window.createV42Engine({version:activeVersion});currentQuestionIndex=0;trialMode=document.querySelector('#trial-mode').checked;questionScene.reset();document.querySelector('.app').classList.remove('showing-results');showPage('quiz');renderQuestion()}
 const neutralOptions=document.querySelector('#neutral-options');
 let presentationTicket=0,isScenePresenting=false,finishSceneRequested=false;
 function updateSelection(message=''){
@@ -97,7 +100,7 @@ function renderQuestion(animate=true){
  const stem=i===2?'不考慮衣服款式，你最願意穿哪些顏色？':q.stem;
  const helper=document.querySelector('#question-helper');
  helper.hidden=![2,4].includes(i);helper.textContent=i===2?'可選一至五色，不必選滿。':i===4?'點擊圖片左上角的放大鏡，可查看材質細節。':'';
- isScenePresenting=i===6&&animate;
+ isScenePresenting=animate&&(i===6||activeVersion==='men'&&[5,8].includes(i));
  pages.quiz.classList.toggle('is-scene-presenting',isScenePresenting);
  document.querySelector('#quiz-page').dataset.question=String(i+1);
  document.querySelector('.app').dataset.question=String(i+1);
@@ -107,7 +110,7 @@ function renderQuestion(animate=true){
   else typeText(questionTitle,stem,45);
   questionTitle.setAttribute('aria-label',stem);
   Promise.resolve(questionScene.show(i)).then(()=>{
-   if(i!==6||ticket!==presentationTicket||currentQuestionIndex!==i)return;
+   if(!(i===6||activeVersion==='men'&&[5,8].includes(i))||ticket!==presentationTicket||currentQuestionIndex!==i)return;
    isScenePresenting=false;pages.quiz.classList.remove('is-scene-presenting');
    if(finishSceneRequested)questionTitle.textContent=stem;else typeText(questionTitle,stem,45);updateSelection();
   });
@@ -144,7 +147,8 @@ function openMaterial(src,text,opener){materialOpener=opener;document.querySelec
 document.querySelector('#close-material').addEventListener('click',()=>materialDialog.close());
 materialDialog.addEventListener('close',()=>materialOpener?.focus({preventScroll:true}));
 
-function assetPath(id){const m=id.match(/^q(1|2|4|5)_(\d+)$/);if(!m)return '';const count={1:7,2:6,4:8,5:11};return Number(m[2])<=count[m[1]]?`images/v42/q0${m[1]}/${id}.webp`:''}
+const maleLatestAssets={"q2_01": "images/men/variants/questions-v2-final/q2_01.webp", "q2_02": "images/men/variants/questions-v2-final/q2_02.webp", "q2_03": "images/men/variants/questions-v2-final/q2_03.webp", "q2_04": "images/men/variants/questions-v2-final/q2_04.webp", "q2_05": "images/men/variants/questions-v2-final/q2_05.webp", "q2_06": "images/men/variants/questions-v2-final/q2_06.webp", "q1_05": "images/men/variants/questions-v2-fit/q1_05.webp", "q1_06": "images/men/variants/questions-v2-fit/q1_06.webp", "q1_07": "images/men/variants/questions-v2-fit/q1_07.webp"};
+function assetPath(id){if(activeVersion==='men'&&maleLatestAssets[id])return maleLatestAssets[id];if(activeVersion==='men'&&(/^q1_0[1-4]$/.test(id)||/^q2_0[1-6]$/.test(id)||/^q4_0[1-8]$/.test(id)))return `images/men/questions/${id}.webp`;const m=id.match(/^q(1|2|4|5)_(\d+)$/);if(!m)return '';const count={1:7,2:6,4:8,5:11};return Number(m[2])<=count[m[1]]?`images/v42/q0${m[1]}/${id}.webp`:''}
 function previousQuestion(){if(currentQuestionIndex>0){currentQuestionIndex--;renderQuestion();window.scrollTo(0,0)}}
 function nextQuestion(){if(!engine.answers[currentQuestionIndex].length&&!engine.skips[currentQuestionIndex])return;if(currentQuestionIndex===9){showResult();return}currentQuestionIndex++;renderQuestion();questionTitle.focus({preventScroll:true});window.scrollTo(0,0)}
 function showResult(){const s=engine.decision();renderPersonaResults(Object.fromEntries(s.final.map((n,i)=>['ABCDEF'[i],n])),Object.fromEntries([...'ABCDEF'].map(k=>[k,0])),s);showPage('result');window.scrollTo(0,0)}
@@ -154,9 +158,11 @@ function v42PersonalTips(){const lines=[...engine.contextLines(),...engine.needL
 function resultEditButton(){return '<button type="button" class="ui-btn ui-btn-text" data-edit>返回修改答案</button>'}
 function bindV42Controls(page){page.querySelector('[data-export]')?.addEventListener('click',exportTrial);page.querySelector('[data-edit]')?.addEventListener('click',()=>{currentQuestionIndex=9;showPage('quiz');renderQuestion()})}
 function renderInsufficientResult(s){const page=pages.result;page.onclick=null;document.querySelector('.app').classList.add('showing-results');page.innerHTML=`<div class="v42-insufficient"><h2 tabindex="-1">資訊不足</h2><p>目前的作答線索還不足以判定風格，試著補充前面的選擇。</p>${resultEditButton()}<button type="button" class="ui-btn ui-btn-text" data-restart>重新探索</button>${v42TrialDetails(s)}</div>`;bindV42Controls(page);page.querySelector('[data-restart]').addEventListener('click',restartQuiz)}
-function exportTrial(){const s=engine.decision(),qs=[...engine.D.questions,engine.q10];const record={version:'V4.2',answers:engine.answers,optionIds:qs.map((q,i)=>engine.answers[i].map(j=>q.opts[j].id)),skips:engine.skips,notes:engine.notes,q10:engine.q10,key:engine.key10,result:s,suggestions:[...engine.contextLines(),...engine.needLines()]};const blob=new Blob(['\ufeff衣格人格 V4.2 試測紀錄\n'+JSON.stringify(record,null,2)],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='衣格人格_V4.2_作答紀錄.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-function restartQuiz(){presentationTicket++;isScenePresenting=false;pages.quiz.classList.remove('is-scene-presenting');questionScene.reset();engine=window.createV42Engine();currentQuestionIndex=0;window.personaMenuCleanup?.();document.querySelector('.app').classList.remove('showing-results');pages.result.replaceChildren();showPage('home');typeText(homeIntro,homeIntroText,45)}
-startBtn.addEventListener('click',startQuiz);previousQuestionBtn.addEventListener('click',previousQuestion);nextQuestionBtn.addEventListener('click',nextQuestion);
+function exportTrial(){const s=engine.decision(),qs=[...engine.D.questions,engine.q10];const record={version:'V4.2',edition:activeVersion||'women',answers:engine.answers,optionIds:qs.map((q,i)=>engine.answers[i].map(j=>q.opts[j].id)),skips:engine.skips,notes:engine.notes,q10:engine.q10,key:engine.key10,result:s,suggestions:[...engine.contextLines(),...engine.needLines()]};const blob=new Blob(['\ufeff衣格人格 V4.2 試測紀錄\n'+JSON.stringify(record,null,2)],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=activeVersion==='men'?'衣格人格_V4.2_男版_作答紀錄.txt':'衣格人格_V4.2_作答紀錄.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function restartQuiz(){activeVersion=null;window.WYP_RESULTS=femaleResults;delete document.documentElement.dataset.version;presentationTicket++;isScenePresenting=false;pages.quiz.classList.remove('is-scene-presenting');questionScene.reset();engine=window.createV42Engine();currentQuestionIndex=0;window.personaMenuCleanup?.();document.querySelector('.app').classList.remove('showing-results');pages.result.replaceChildren();showPage('home');typeText(homeIntro,homeIntroText,45)}
+startBtn.addEventListener('click',()=>{showPage('direction');document.querySelector('#direction-title').focus()});
+document.querySelectorAll('[data-edition]').forEach(b=>b.addEventListener('click',()=>startQuiz(b.dataset.edition)));
+document.querySelector('#direction-back').addEventListener('click',()=>{restartQuiz();startBtn.focus()});previousQuestionBtn.addEventListener('click',previousQuestion);nextQuestionBtn.addEventListener('click',nextQuestion);
 document.querySelector('#skip-question').addEventListener('click',()=>{engine.skip(currentQuestionIndex);nextQuestion()});
 feedback.addEventListener('input',()=>engine.notes[currentQuestionIndex]=feedback.value);
 function finishQuestionPresentation(){finishSceneRequested=true;finishTyping(questionTitle);questionScene.finish()}

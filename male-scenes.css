@@ -1,0 +1,6 @@
+/* Male Q6/Q9 only. Fixed layout; opacity reveal follows the existing scene promise. */
+html[data-version="men"] #quiz-page:is([data-question="6"],[data-question="9"]) :is(#question-title,#options,#neutral-options) { transition:opacity .35s ease-in-out; }
+html[data-version="men"] #quiz-page:is([data-question="6"],[data-question="9"]).is-scene-presenting :is(#options,#neutral-options) { visibility:hidden; pointer-events:none; opacity:0; }
+html[data-version="men"] #quiz-page:is([data-question="6"],[data-question="9"]).is-scene-presenting #question-title { opacity:0; }
+@media(prefers-reduced-motion:reduce){html[data-version="men"] #quiz-page:is([data-question="6"],[data-question="9"]) :is(#question-title,#options,#neutral-options){transition:none;}}
+

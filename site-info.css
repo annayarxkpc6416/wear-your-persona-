@@ -1,0 +1,10 @@
+.site-info-footer { margin-top:28px; text-align:center; font-size:12px; font-weight:400; line-height:1.8; }
+.site-info-footer a { display:inline-flex; align-items:center; min-height:44px; color:var(--muted); text-underline-offset:4px; }
+.site-info-footer a:focus-visible { outline:2px solid var(--ui-primary); outline-offset:4px; }
+.about-project { margin:24px auto; }
+.about-project h1 { margin:24px 0; font-size:clamp(24px,4vw,36px); line-height:1.5; }
+.about-project h2 { font-size:22px; line-height:1.6; margin:0 0 12px; }
+.about-project section { padding:24px 0; border-top:1px solid var(--line); }
+.about-project p,.about-project li { font-size:16px; font-weight:400; line-height:1.9; }
+.about-project ul { margin-bottom:0; padding-left:24px; }
+.about-project a { color:var(--text); text-underline-offset:4px; }

@@ -1,5 +1,5 @@
 /* Registered difference layers: opacity only, never move or resize independently. */
-window.createAtmosphereScene = (image, sources) => {
+window.createAtmosphereScene = (image, sources, options = {}) => {
   const root = image.parentElement;
   const overlay = root.querySelector('.atmosphere-layers');
   const layers = {
@@ -11,7 +11,9 @@ window.createAtmosphereScene = (image, sources) => {
   const cache = new Map(), ready = new Map(), visited = new Set();
   const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
   let generation = 0, animations = [], finishPending = null;
-  const paths = index => layers[index]?.map(name => `images/atmosphere/layers/${name}`) || [];
+  const sceneConfig = index => options.scene?.(index);
+  const source = index => sceneConfig(index)?.source || sources[index];
+  const paths = index => sceneConfig(index)?.layers || layers[index]?.map(name => `images/atmosphere/layers/${name}`) || [];
   function load(src) {
     if (cache.has(src)) return cache.get(src);
     const task = new Promise(resolve => {
@@ -33,8 +35,8 @@ window.createAtmosphereScene = (image, sources) => {
     return task;
   }
   function preload(index) {
-    if (!sources[index]) return Promise.resolve(false);
-    return Promise.all([sources[index], ...paths(index)].map(load)).then(results => results.every(Boolean));
+    if (!source(index)) return Promise.resolve(false);
+    return Promise.all([source(index), ...paths(index)].map(load)).then(results => results.every(Boolean));
   }
   function stop() {
     generation++;
@@ -46,14 +48,15 @@ window.createAtmosphereScene = (image, sources) => {
   function show(index) {
     stop();
     image.classList.remove('is-image-entering');
-    const src = sources[index];
+    const src = source(index);
+    const config = sceneConfig(index);
     root.hidden = !src;
     if (!src) { image.hidden = true; image.removeAttribute('src'); return; }
     if (image.getAttribute('src') !== src) image.src = src;
     const seen = visited.has(index); visited.add(index);
     if (seen || preference.matches || typeof image.animate !== 'function') return;
-    if (index === 6) {
-      // Q7 uses the same registered layer lifecycle, duration and easing as Q6/Q9.
+    if (index === 6 || config?.awaitCompletion) {
+      // Q7 and configured male Q6/Q9 share one registered opacity lifecycle.
       const ticket=generation;
       image.hidden=true;
       return new Promise(resolve=>{
@@ -66,7 +69,7 @@ window.createAtmosphereScene = (image, sources) => {
           overlay.hidden=false;
           animations=nodes.map((node,position)=>node.animate(
             [{opacity:0},{opacity:1}],
-            {duration:1400,delay:position?1700:0,easing:'ease-in-out',fill:'forwards'}
+            {duration:1400,delay:config ? config.delays[position] : (position?1700:0),easing:'ease-in-out',fill:'forwards'}
           ));
           Promise.all(animations.map(a=>a.finished.catch(()=>{}))).then(()=>{if(ticket===generation)stop()});
         };

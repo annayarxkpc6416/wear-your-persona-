@@ -1,0 +1,43 @@
+/* CIS A-04 Deep Blue / A-05 Soft Pink; original transparent PNG alpha masks. */
+#direction-page { --entry-pink:#f0c8c8; --entry-blue:#6e96c8; text-align:center; }
+#direction-page .eyebrow { font-size:11px; letter-spacing:.18em; color:var(--muted); }
+#direction-page h2 { font-size:clamp(23px,3vw,32px); line-height:1.6; font-weight:500; }
+#direction-page h2:focus { outline:none; }
+.edition-intro { margin:12px 0 0; color:var(--muted); font-size:12px; font-weight:400; line-height:1.9; }
+.edition-choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(8px,3vw,32px); width:100%; max-width:700px; margin:24px auto 32px; }
+.edition-choice {
+  --edition-color:var(--entry-pink);
+  appearance:none; display:flex; flex-direction:column; align-items:center;
+  min-width:0; padding:clamp(8px,1.6vw,18px) 4px 22px;
+  background:transparent; border:1px solid transparent; border-radius:2px;
+  color:var(--text); font:inherit; cursor:pointer; transition:border-color .25s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.edition-choice[data-edition="men"] { --edition-color:var(--entry-blue); }
+@media(hover:hover) { .edition-choice:hover { border-color:var(--edition-color); } }
+.edition-choice:focus-visible { outline:2px solid var(--edition-color); outline-offset:4px; }
+.edition-portrait {
+  display:block; flex:none; width:100%; aspect-ratio:1; background-color:var(--edition-color);
+  -webkit-mask:var(--entry-art) center / contain no-repeat;
+  mask:var(--entry-art) center / contain no-repeat;
+}
+.edition-portrait-women { --entry-art:url("images/entry/entry-women.png"); }
+.edition-portrait-men { --entry-art:url("images/entry/entry-men.png"); }
+.edition-copy { display:flex; flex-direction:column; gap:9px; margin-top:12px; }
+.edition-label { font-size:clamp(17px,2.2vw,23px); font-weight:500; letter-spacing:.14em; }
+.edition-english { color:var(--muted); font:400 clamp(10px,1.4vw,13px)/1.6 Georgia,serif; letter-spacing:.06em; }
+#direction-page.active .edition-portrait { animation:editionFade .9s ease-out both; }
+#direction-page.active .edition-copy { animation:editionFade .65s ease-out .65s both; }
+#direction-back { align-self:center; min-height:44px; font-weight:400; color:var(--muted); }
+#version-indicator { font-size:.8rem; margin:0 0 .6rem; }
+@keyframes editionFade { from { opacity:0; } to { opacity:1; } }
+@media(max-width:640px) {
+  .edition-choices { margin:24px auto; }
+  .edition-choice { padding-bottom:18px; }
+  .edition-copy { gap:7px; margin-top:10px; }
+  .edition-intro { font-size:11px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #direction-page.active :is(.edition-portrait,.edition-copy) { animation:none; }
+  .edition-choice { transition:none; }
+}

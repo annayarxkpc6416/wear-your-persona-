@@ -12,6 +12,9 @@
   <link rel="stylesheet" href="result-page.css">
   <link rel="stylesheet" href="ui-controls.css">
   <link rel="stylesheet" href="quiz-layout.css">
+<link rel="stylesheet" href="edition-entry.css">
+  <link rel="stylesheet" href="site-info.css">
+  <link rel="stylesheet" href="male-scenes.css">
 </head>
 <body>
   <main class="app">
@@ -24,7 +27,24 @@
       <button id="start-btn" class="primary-btn" type="button">開始測驗</button>
     </section>
 
+    <section id="direction-page" class="page" aria-labelledby="direction-title">
+      <p class="eyebrow">Wear Your Persona</p>
+      <h2 id="direction-title" tabindex="-1">選擇你的篇章</h2>
+      <p class="edition-intro">依想探索的穿搭方向選擇，不受性別限制。</p>
+      <div class="edition-choices">
+        <button type="button" class="edition-choice" data-edition="women" aria-label="女性篇，開始測驗">
+          <span class="edition-portrait edition-portrait-women" aria-hidden="true"></span>
+          <span class="edition-copy"><span class="edition-label">女性篇</span><span class="edition-english" lang="en">Women’s Edition</span></span>
+        </button>
+        <button type="button" class="edition-choice" data-edition="men" aria-label="男性篇，開始測驗">
+          <span class="edition-portrait edition-portrait-men" aria-hidden="true"></span>
+          <span class="edition-copy"><span class="edition-label">男性篇</span><span class="edition-english" lang="en">Men’s Edition</span></span>
+        </button>
+      </div>
+      <button id="direction-back" type="button" class="ui-btn ui-btn-text">返回首頁</button>
+    </section>
     <section id="quiz-page" class="page">
+      <p id="version-indicator" class="eyebrow"></p>
       <div class="quiz-header">
         <p id="question-count" class="eyebrow">Question 1 / 10</p>
         <div class="progress-track">
@@ -60,6 +80,7 @@
     </section>
 
     <section id="result-page" class="page" aria-label="你的衣格人格結果"></section>
+    <footer class="site-info-footer"><a href="about.html">關於專題與資料來源</a></footer>
   </main>
 
   <dialog id="material-dialog" aria-labelledby="material-caption">
@@ -69,8 +90,12 @@
   <script src="result-content.js"></script>
   <script src="result-assets.js"></script>
   <script src="result-page.js"></script>
+  <script src="male-scenes.js"></script>
   <script src="atmosphere-scenes.js"></script>
   <script src="v42-engine.js"></script>
+  <script src="men-data.js"></script>
+  <script src="men-results.js"></script>
+  <script src="men-dimensions.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

@@ -36,7 +36,6 @@ window.WYP_RESULTS = {
         "hex": "#303030"
       }
     ],
-    "paletteDescription": "低飽和冷色與中性色建立乾淨的視覺印象，霧藍柔化黑白灰的嚴肅感，銀灰與炭黑強化輪廓。",
     "materials": "挺版棉料、精紡羊毛、西裝布、霧面皮革。",
     "items": [
       {
@@ -136,7 +135,6 @@ window.WYP_RESULTS = {
         "hex": "#966A4D"
       }
     ],
-    "paletteDescription": "奶油白與玫瑰粉建立柔和基調，酒紅增加古典氣息，焦糖棕呈現舊照片般的溫暖年代感。",
     "materials": "蕾絲、雪紡、緞面、絲絨、珍珠元素。",
     "items": [
       {
@@ -236,7 +234,6 @@ window.WYP_RESULTS = {
         "hex": "#C69A7D"
       }
     ],
-    "paletteDescription": "粉色與象牙白建立甜美精緻的基礎，黑色形成鮮明對比，玫瑰金為配件增加華麗細節。",
     "materials": "粗花呢、緞面、菱格皮革、珍珠與金屬元素。",
     "items": [
       {
@@ -336,7 +333,6 @@ window.WYP_RESULTS = {
         "hex": "#626064"
       }
     ],
-    "paletteDescription": "墨黑建立整體輪廓，暗酒紅增加戲劇張力，深夜藍與煙灰使低明度搭配具有細微層次。",
     "materials": "羊毛、天鵝絨、霧面皮革、深色緞面與金屬元素。",
     "items": [
       {
@@ -436,7 +432,6 @@ window.WYP_RESULTS = {
         "hex": "#292929"
       }
     ],
-    "paletteDescription": "從工作服、戶外服裝與都市環境汲取靈感，低飽和軍綠、卡其及灰黑色降低機能細節的視覺複雜度。",
     "materials": "尼龍、丹寧、厚磅棉布、帆布、防潑水布料與網布。",
     "items": [
       {
@@ -536,7 +531,6 @@ window.WYP_RESULTS = {
         "hex": "#A58A70"
       }
     ],
-    "paletteDescription": "以天然纖維、植物及大地色彩為靈感，奶油白、燕麥色與亞麻棕建立柔和基礎，橄欖灰增加自然層次。",
     "materials": "棉麻、亞麻、柔軟針織、天然纖維與編織材質。",
     "items": [
       {
