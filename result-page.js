@@ -70,7 +70,7 @@ function renderPersonaResults(values, primary, v42 = null) {
   document.querySelector('.app').classList.add('showing-results');
   const scoreRow = (key, raw = false) => `<div class="persona-score ${rank.leaders.includes(key) ? 'persona-score-lead' : ''}"><div><button type="button" class="persona-score-link" data-style="${key}">${resultLabel(key)} ${esc(name(key))}</button><strong>${raw && !v42 ? `${values[key]} 分 · ` : ''}${v42 ? values[key].toFixed(2) + " 分" : percentage(key) + "%"}</strong></div><div class="persona-track" aria-hidden="true"><i style="width:${percentage(key)}%;background:${data[key].theme.accent}"></i></div></div>`;
   // Original statistics are produced once, independently of the article being explored.
-  const statistics = `<h3>你的風格分布</h3>${!v42 && rank.tied.length > 1 ? `<p class="persona-note">${esc(summary)}</p>` : ''}${resultKeys.map(key => scoreRow(key)).join('')}<details class="persona-distribution"><summary>查看完整風格分布</summary>${rank.ranked.map(key => scoreRow(key, true)).join('')}</details>${v42 ? v42TrialDetails(v42) : ''}`;
+  const statistics = `<h3>你的風格分布</h3>${v42 ? '<p class="persona-note">偏好分數 · 每類最高 92 分</p>' : ''}${!v42 && rank.tied.length > 1 ? `<p class="persona-note">${esc(summary)}</p>` : ''}${resultKeys.map(key => scoreRow(key)).join('')}<details class="persona-distribution"><summary>查看完整風格分布</summary>${rank.ranked.map(key => scoreRow(key, true)).join('')}</details>${v42 ? v42TrialDetails(v42) : ''}`;
   const renderStatistics = own => own ? statistics : `<details class="persona-original-statistics"><summary>你的原始測驗結果</summary>${statistics}</details>`;
   const renderIntro = (key, own) => {
     const r = data[key], size = dimensions[key];

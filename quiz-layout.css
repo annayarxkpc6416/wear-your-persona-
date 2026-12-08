@@ -25,6 +25,10 @@
 .material-zoom:focus-visible { outline:2px solid #7c96b1; outline-offset:2px; }
 #material-dialog { max-width:min(94vw,850px); max-height:94dvh; border:1px solid #dedede; border-radius:8px; padding:16px; background:#fffdf8; color:#54372e; }
 #material-dialog::backdrop { background:rgba(23,23,23,.55); }
+#material-dialog { padding-top:72px; overflow:auto; }
+#close-material { position:absolute; top:max(12px,env(safe-area-inset-top,0px)); right:max(12px,env(safe-area-inset-right,0px)); min-height:44px; }
+.option-image-error { display:block; padding:16px 10px; font-size:14px; line-height:1.7; }
+#quiz-page .option-image[hidden] { display:none; }
 #material-preview { display:block; width:100%; max-height:65dvh; object-fit:contain; margin-top:12px; }
 #material-caption { font-size:14px; line-height:1.7; margin:12px 0 0; }
 .quiz-actions { margin-top:24px; }
@@ -47,6 +51,7 @@
  #quiz-page:is([data-question="1"],[data-question="2"],[data-question="4"],[data-question="5"]) .options { grid-template-columns:repeat(3,minmax(0,1fr)); }
  #quiz-page[data-question="3"] .options { grid-template-columns:repeat(6,minmax(0,1fr)); }
 }
+
 @media (max-width:640px) {
  .app.showing-quiz { padding:26px 16px calc(150px + env(safe-area-inset-bottom,0px)); }
  #quiz-page .quiz-header { margin-bottom:20px; }
@@ -97,4 +102,11 @@
  #quiz-page[data-question="1"] .text-only-choice { flex:1; align-self:stretch; min-height:0; height:auto; padding:15px 12px; }
  #quiz-page[data-question="1"] .text-only-choice .option-text { font-size:12px; line-height:1.8; }
  #quiz-page[data-question="3"] .options { grid-template-columns:repeat(4,minmax(0,1fr)); }
+}
+/* Round-one feedback: preserve artwork and improve reading on small screens. */
+@media (max-width:640px) {
+ #quiz-page:is([data-question="1"],[data-question="2"],[data-question="4"],[data-question="5"]) .option-text,
+ #quiz-page[data-question="1"] .text-only-choice .option-text { font-size:14px; line-height:1.75; }
+ #quiz-page[data-question="5"] .options { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ #quiz-page:is([data-question="6"],[data-question="7"],[data-question="8"],[data-question="9"],[data-question="10"]) .option-text { font-size:16px; line-height:1.8; }
 }

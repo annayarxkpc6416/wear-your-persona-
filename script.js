@@ -111,7 +111,8 @@ function renderQuestion(animate=true){
  finishSceneRequested=false;questionTitle.style.minHeight='';
  const stem=i===2?'不考慮衣服款式，你最願意穿哪些顏色？':q.stem;
  const helper=document.querySelector('#question-helper');
- helper.hidden=![2,4].includes(i);helper.textContent=i===2?'可選一至五色，不必選滿。':i===4?'點擊圖片左上角的放大鏡，可查看材質細節。':'';
+ const hints={0:'以整體搭配感覺選擇，最多選兩項，不必每件單品都喜歡。',1:'以構圖與主題選擇，不必認同封面中的每件服裝。',2:'可選一至五色，不必選滿。',3:'以衣服外形選擇，先不考慮圖片配色與材質。',4:'以布面外觀選擇；點擊左上角放大鏡可查看細節。'};
+ helper.hidden=!hints[i];helper.textContent=hints[i]||'';
  isScenePresenting=animate&&(i===6||activeVersion==='men'&&[5,8].includes(i));
  pages.quiz.classList.toggle('is-scene-presenting',isScenePresenting);
  document.querySelector('#quiz-page').dataset.question=String(i+1);
@@ -126,6 +127,8 @@ function renderQuestion(animate=true){
    isScenePresenting=false;pages.quiz.classList.remove('is-scene-presenting');
    if(finishSceneRequested)questionTitle.textContent=stem;else typeText(questionTitle,stem,45);updateSelection();
   });
+ }else{
+  finishTyping(questionTitle);typingFullTexts.set(questionTitle,stem);questionTitle.textContent=stem;questionTitle.setAttribute('aria-label',stem);
  }
  progressBar.style.width=`${i*10}%`;
  previousQuestionBtn.hidden=false;previousQuestionBtn.disabled=i===0;
@@ -133,7 +136,7 @@ function renderQuestion(animate=true){
  optionsContainer.classList.toggle('has-images',q.opts.some(o=>assetPath(o.id)));
  q.opts.forEach((o,j)=>{
   const b=document.createElement('button');b.type='button';b.className='option-btn';b.dataset.optionId=o.id;b.dataset.optionIndex=j;
-  const src=assetPath(o.id);if(src){const img=document.createElement('img');img.src=src;img.alt='';img.className='option-image';img.loading='lazy';img.decoding='async';b.append(img)}
+  const src=assetPath(o.id);if(src){const img=document.createElement('img');img.alt='';img.className='option-image';img.loading=j<2?'eager':'lazy';img.decoding='async';img.addEventListener('error',()=>{img.hidden=true;const note=document.createElement('span');note.className='option-image-error';note.textContent='圖片暫時無法載入，請參考下方描述。';b.prepend(note)},{once:true});img.src=src;b.append(img)}
   if(o.c){const swatch=document.createElement('i');swatch.className='v42-swatch';swatch.style.background=o.c;b.append(swatch)}
   const text=document.createElement('span');text.className='option-text';text.textContent=o.t;b.append(text);
   if(o.c){const hex=document.createElement('small');hex.className='swatch-hex';hex.textContent=o.c;hex.hidden=!trialMode;b.append(hex)}
@@ -154,10 +157,14 @@ function renderQuestion(animate=true){
  if(i===4)questionScene.preload(5);if(i===5)questionScene.preload(6);if(i===7)questionScene.preload(8);
  updateSelection();
 }
-const materialDialog=document.querySelector('#material-dialog');let materialOpener=null;
-function openMaterial(src,text,opener){materialOpener=opener;document.querySelector('#material-preview').src=src;document.querySelector('#material-caption').textContent=text;materialDialog.showModal()}
+const materialDialog=document.querySelector('#material-dialog');let materialOpener=null,materialScrollLock=null;
+function openMaterial(src,text,opener){if(materialDialog.open)return;materialOpener=opener;document.querySelector('#material-preview').src=src;document.querySelector('#material-caption').textContent=text;materialDialog.showModal();materialScrollLock={root:document.documentElement.style.overflow,body:document.body.style.overflow};document.documentElement.style.overflow='hidden';document.body.style.overflow='hidden'}
 document.querySelector('#close-material').addEventListener('click',()=>materialDialog.close());
-materialDialog.addEventListener('close',()=>materialOpener?.focus({preventScroll:true}));
+let materialBackdropDown=false;
+function outsideMaterial(e){const r=materialDialog.getBoundingClientRect();return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom}
+materialDialog.addEventListener('pointerdown',e=>{materialBackdropDown=e.target===materialDialog&&outsideMaterial(e)});
+materialDialog.addEventListener('click',e=>{if(materialBackdropDown&&e.target===materialDialog&&outsideMaterial(e))materialDialog.close();materialBackdropDown=false});
+materialDialog.addEventListener('close',()=>{if(materialScrollLock){document.documentElement.style.overflow=materialScrollLock.root;document.body.style.overflow=materialScrollLock.body;materialScrollLock=null}if(materialOpener?.isConnected)materialOpener.focus({preventScroll:true})});
 
 const maleLatestAssets={"q2_01": "images/men/variants/questions-v2-final/q2_01.webp", "q2_02": "images/men/variants/questions-v2-final/q2_02.webp", "q2_03": "images/men/variants/questions-v2-final/q2_03.webp", "q2_04": "images/men/variants/questions-v2-final/q2_04.webp", "q2_05": "images/men/variants/questions-v2-final/q2_05.webp", "q2_06": "images/men/variants/questions-v2-final/q2_06.webp", "q1_05": "images/men/variants/questions-v2-fit/q1_05.webp", "q1_06": "images/men/variants/questions-v2-fit/q1_06.webp", "q1_07": "images/men/variants/questions-v2-fit/q1_07.webp"};
 function assetPath(id){if(activeVersion==='men'&&maleLatestAssets[id])return maleLatestAssets[id];if(activeVersion==='men'&&(/^q1_0[1-4]$/.test(id)||/^q2_0[1-6]$/.test(id)||/^q4_0[1-8]$/.test(id)))return `images/men/questions/${id}.webp`;const m=id.match(/^q(1|2|4|5)_(\d+)$/);if(!m)return '';const count={1:7,2:6,4:8,5:11};return Number(m[2])<=count[m[1]]?`images/v42/q0${m[1]}/${id}.webp`:''}
